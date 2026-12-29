@@ -72,11 +72,15 @@
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9.5 5 5M22 9.5l-5 5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></symbol>
 </svg>
 
 <main class="deck" id="deck">
 
-<!-- ===================== ВВЕДЕНИЕ ===================== -->
+<!-- ===================== СПИКЕР 1: ВВЕДЕНИЕ ===================== -->
 
 <section class="slide dark title-slide" id="start" data-speaker="1" data-part="Введение" data-title="Титульный слайд">
   <svg class="net soft" data-net="title" aria-hidden="true"></svg>
@@ -87,7 +91,7 @@
         <h1 class="rv"><span>Власть как политический феномен</span></h1>
         <p class="sub rv">от государственных институтов до цифрового влияния</p>
         <div class="team rv" data-team></div>
-        <p class="hint-keys rv">Листать: <span class="key">→</span><span class="key">←</span> или кликер. <span class="key">O</span> все слайды, <span class="key">N</span> подсказки, <span class="key">F</span> полный экран.</p>
+        <p class="hint-keys rv">Листать: <span class="key">→</span><span class="key">←</span> или кликер. <span class="key">O</span> все слайды, <span class="key">N</span> подсказки, <span class="key">P</span> окно докладчика, <span class="key">F</span> полный экран.</p>
       </div>
       <div class="orbit rv" aria-hidden="true">
         <div class="ring r3"></div><div class="ring r2"></div><div class="ring r1"></div>
@@ -106,76 +110,79 @@
       </div>
     </div>
   </div>
-  <aside class="notes">Поздороваться, назвать тему и представить команду. Показать на схеме справа: вокруг граждан — государственные институты и цифровая среда. Об этом весь проект.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Поздороваться, назвать тему проекта.</li>
+      <li>Представить команду: Рамина, Ануар, Алина.</li>
+      <li>Показать схему: в центре граждане, вокруг них институты и цифровая среда.</li>
+    </ul>
+    <p class="tr">Переход: «Сначала коротко о плане».</p>
+  </aside>
 </section>
 
 <section class="slide" id="plan" data-speaker="1" data-part="Введение" data-title="План выступления">
   <div class="inner">
     <h2 class="h-l rv">План выступления</h2>
-    <p class="lead rv">Пять вопросов задания, три спикера, затем работа с аудиторией.</p>
     <div class="plan">
       <div class="rv" data-speaker="1">
         <div class="ph"><div class="av">1</div><div><div class="who" data-name="1">Спикер 1</div><div class="time">около 7 минут</div></div></div>
-        <ol><li><svg class="ic"><use href="#i-bolt"/></svg>Понятие и сущность политической власти</li><li><svg class="ic"><use href="#i-layers"/></svg>Структура власти и механизмы</li></ol>
+        <ol><li><svg class="ic"><use href="#i-bolt"/></svg>Понятие власти</li><li><svg class="ic"><use href="#i-layers"/></svg>Структура и механизмы</li></ol>
       </div>
       <div class="rv" data-speaker="2">
         <div class="ph"><div class="av">2</div><div><div class="who" data-name="2">Спикер 2</div><div class="time">около 7 минут</div></div></div>
-        <ol><li><svg class="ic"><use href="#i-heart"/></svg>Легитимность и легальность власти</li><li><svg class="ic"><use href="#i-scales"/></svg>Государственная власть и её разделение</li></ol>
+        <ol><li><svg class="ic"><use href="#i-heart"/></svg>Легитимность и легальность</li><li><svg class="ic"><use href="#i-scales"/></svg>Разделение властей</li></ol>
       </div>
       <div class="rv" data-speaker="3">
         <div class="ph"><div class="av">3</div><div><div class="who" data-name="3">Спикер 3</div><div class="time">около 7 минут</div></div></div>
-        <ol><li><svg class="ic"><use href="#i-phone"/></svg>Информационная власть и новые технологии</li><li><svg class="ic"><use href="#i-target"/></svg>Общий вывод</li></ol>
+        <ol><li><svg class="ic"><use href="#i-phone"/></svg>Информационная власть</li><li><svg class="ic"><use href="#i-target"/></svg>Общий вывод</li></ol>
       </div>
     </div>
     <div class="plan-foot">
-      <div class="rv"><svg class="ic"><use href="#i-users"/></svg><span><b>5–7 минут</b> — интерактив: голосование, дискуссия, кейс, викторина</span></div>
-      <div class="rv"><svg class="ic"><use href="#i-question"/></svg><span><b>5–6 минут</b> — вопросы и обсуждение</span></div>
+      <div class="rv"><svg class="ic"><use href="#i-users"/></svg><span><b>6 минут</b> — опрос, кейс с дискуссией, викторина</span></div>
+      <div class="rv"><svg class="ic"><use href="#i-question"/></svg><span><b>5–6 минут</b> — ваши вопросы</span></div>
     </div>
   </div>
-  <aside class="notes">Коротко пройтись по плану. Каждый спикер ведёт свои вопросы, интерактив ведём все вместе.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Пять вопросов задания, три спикера.</li>
+      <li>После доклада — работа с аудиторией, затем вопросы.</li>
+    </ul>
+    <p class="tr">Переход: «Начнём с того, где власть стоит в политологии».</p>
+  </aside>
 </section>
 
 <section class="slide" id="course" data-speaker="1" data-part="Введение" data-title="Власть в политологии">
   <div class="inner">
     <h2 class="h-l rv">Где власть в политологии</h2>
-    <p class="lead rv">Политология изучает власть, институты, отношения и процессы. Власть стоит первой среди пяти базовых категорий курса.</p>
-    <div class="grid5" style="margin-top:1.6rem">
-      <div class="card hot rv"><div class="badge"><svg class="ic"><use href="#i-bolt"/></svg></div><h3>Власть</h3><p>возможность влиять и принимать обязательные решения</p></div>
-      <div class="card rv"><div class="badge state"><svg class="ic"><use href="#i-landmark"/></svg></div><h3>Государство</h3><p>организация общества с публичной властью и <span class="term" tabindex="0">суверенитетом<span class="tip" role="tooltip">Верховенство власти внутри страны и её независимость от других государств.</span></span></p></div>
-      <div class="card rv"><div class="badge violet"><svg class="ic"><use href="#i-network"/></svg></div><h3>Политическая система</h3><p>институты, нормы и отношения политической жизни</p></div>
-      <div class="card rv"><div class="badge digital"><svg class="ic"><use href="#i-sliders"/></svg></div><h3>Политический режим</h3><p>способы, которыми осуществляется власть</p></div>
-      <div class="card rv"><div class="badge people"><svg class="ic"><use href="#i-ballot"/></svg></div><h3>Демократия</h3><p>власть народа: участие граждан, конкуренция, права</p></div>
+    <p class="lead rv">Власть — первая из пяти базовых категорий курса.</p>
+    <div class="grid5" style="margin-top:1.4rem">
+      <div class="card hot rv"><div class="badge"><svg class="ic"><use href="#i-bolt"/></svg></div><h3>Власть</h3><p>влиять и принимать обязательные решения</p></div>
+      <div class="card rv"><div class="badge state"><svg class="ic"><use href="#i-landmark"/></svg></div><h3>Государство</h3><p>публичная власть и <span class="term" tabindex="0">суверенитет<span class="tip" role="tooltip">Верховенство власти внутри страны и её независимость от других государств.</span></span></p></div>
+      <div class="card rv"><div class="badge violet"><svg class="ic"><use href="#i-network"/></svg></div><h3>Политическая система</h3><p>институты и нормы</p></div>
+      <div class="card rv"><div class="badge digital"><svg class="ic"><use href="#i-sliders"/></svg></div><h3>Политический режим</h3><p>способы осуществлять власть</p></div>
+      <div class="card rv"><div class="badge people"><svg class="ic"><use href="#i-ballot"/></svg></div><h3>Демократия</h3><p>участие граждан и их права</p></div>
     </div>
-    <p class="lead rv" style="margin-top:1.8rem;color:var(--ink)">Без понятия власти не объяснить ни государство, ни режим, ни демократию. Поэтому мы начинаем с неё.</p>
   </div>
-  <aside class="notes">Начать с того, где власть стоит в политологии: это первая из пяти категорий курса. Понятия связаны, но не синонимы.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Власть открывает список базовых категорий курса.</li>
+      <li>Без неё не объяснить ни государство, ни режим, ни демократию.</li>
+    </ul>
+    <p class="tr">Переход: «Поэтому сначала разберём, что такое власть».</p>
+  </aside>
 </section>
 
 <!-- ===================== ВОПРОС 1 ===================== -->
 
-<section class="slide dark opener" id="q1" data-speaker="1" data-part="Вопрос 1" data-title="Вопрос 1: понятие власти">
-  <svg class="net" data-net="a" aria-hidden="true"></svg>
-  <div class="inner">
-    <div class="op-grid">
-      <div>
-        <div class="big-n">01</div>
-        <h2 class="rv">Понятие и сущность политической власти</h2>
-        <p class="q rv">Что такое власть, чем политическая власть отличается от других видов, какие у неё признаки и функции.</p>
-      </div>
-      <div class="op-art rv"><div class="disc"><svg class="ic"><use href="#i-bolt"/></svg></div><div class="mini m1"><svg class="ic"><use href="#i-landmark"/></svg></div><div class="mini m2"><svg class="ic"><use href="#i-users"/></svg></div><div class="mini m3"><svg class="ic"><use href="#i-crown"/></svg></div></div>
-    </div>
-  </div>
-</section>
-
 <section class="slide" id="q1-def" data-speaker="1" data-part="Вопрос 1" data-title="Определение власти">
   <div class="inner">
+    <p class="qline rv"><b>01</b>Понятие и сущность политической власти</p>
     <div class="duo">
       <div>
-        <p class="kicker rv"><svg class="ic"><use href="#i-book"/></svg>Власть в широком смысле</p>
-        <p class="quote rv">Способность одних людей <mark>влиять на поведение других</mark>, даже если те сопротивляются.</p>
-        <p class="cite rv">По определению немецкого социолога Макса Вебера</p>
-        <div class="defbox rv" style="margin-top:1.6rem">
-          <b>Политическая власть</b> — способность государства, партий и политиков принимать <b>решения, обязательные для всего общества</b>, и добиваться их выполнения. За ними стоит закон, а в крайнем случае и законное принуждение.
+        <p class="quote rv">Власть — возможность <mark>провести свою волю</mark>, даже вопреки сопротивлению.</p>
+        <p class="cite rv">Макс Вебер, «Хозяйство и общество», 1922</p>
+        <div class="defbox rv" style="margin-top:1.4rem">
+          <b>Политическая власть</b> — способность принимать <b>решения, обязательные для всего общества</b>, и добиваться их выполнения. Опора — закон и государство.
         </div>
       </div>
       <div class="art rv">
@@ -186,7 +193,14 @@
       </div>
     </div>
   </div>
-  <aside class="notes">Сначала общее определение Вебера, потом политическая власть. Ключевые слова: обязательные для всех, опирается на закон.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Общее определение Вебера: провести свою волю даже против сопротивления.</li>
+      <li>Политическая власть уже: её решения обязательны для всех.</li>
+      <li>За ней стоят закон и государство.</li>
+    </ul>
+    <p class="tr">Переход: «Где эта власть действует сегодня — на схеме».</p>
+  </aside>
 </section>
 
 <section class="slide" id="map" data-speaker="1" data-part="Вопрос 1" data-title="Карта власти">
@@ -194,7 +208,7 @@
     <div class="headrow">
       <div>
         <h2 class="h-l rv">Две системы влияния</h2>
-        <p class="lead rv">Нажмите на элемент схемы, чтобы увидеть его влияние.</p>
+        <p class="lead rv">Нажмите на элемент схемы.</p>
       </div>
     </div>
     <div class="map-grid">
@@ -203,31 +217,44 @@
         <div class="map-info" id="mapInfo" aria-live="polite">
           <h3>Как читать схему</h3>
           <p class="kind">Подсказка</p>
-          <p>Слева государственные институты: их власть закреплена в Конституции. Справа цифровая среда: у неё нет должностей, но есть внимание миллионов людей. В центре граждане, к ним тянутся все линии.</p>
+          <p>Слева институты: их власть записана в Конституции. Справа цифровая среда: должностей нет, есть внимание миллионов.</p>
           <ul class="legend">
-            <li><span class="sw s"></span>формальная власть по закону</li>
-            <li><span class="sw d"></span>влияние через внимание и доверие</li>
-            <li><span class="dot"></span>граждане: объект власти и её источник</li>
+            <li><span class="sw s"></span>власть по закону</li>
+            <li><span class="sw d"></span>влияние через внимание</li>
+            <li><span class="dot"></span>граждане</li>
           </ul>
         </div>
       </div>
     </div>
   </div>
-  <aside class="notes">После определения показать, где власть действует сегодня. Кликнуть «Курултай» и «Платформы и алгоритмы», чтобы показать разницу: у одного власть по закону, у другого влияние через внимание. Главная мысль проекта: сегодня на граждан влияют обе системы.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Нажать «Курултай»: власть по закону.</li>
+      <li>Нажать «Платформы и алгоритмы»: влияние через внимание.</li>
+      <li>Главная мысль проекта: на граждан влияют обе системы.</li>
+    </ul>
+    <p class="tr">Переход: «Чем же политическая власть отличается от других видов?»</p>
+  </aside>
 </section>
 
 <section class="slide" id="q1-kinds" data-speaker="1" data-part="Вопрос 1" data-title="Виды власти">
   <div class="inner">
-    <h2 class="h-l rv">Чем она отличается от других видов власти</h2>
-    <p class="lead rv">Главное отличие в том, на кого распространяется власть и на что опирается.</p>
+    <h2 class="h-l rv">Чем политическая власть отличается от других</h2>
     <div class="grid4" style="margin-top:1.4rem">
-      <div class="card rv"><div class="badge people"><svg class="ic"><use href="#i-home"/></svg></div><h3>Семейная</h3><p>Только на членов семьи. Держится на родстве и привычке.</p><p class="ex">Родители решают, во сколько ребёнку возвращаться домой.</p></div>
-      <div class="card rv"><div class="badge digital"><svg class="ic"><use href="#i-coins"/></svg></div><h3>Экономическая</h3><p>На тех, кто зависит от денег и ресурсов.</p><p class="ex">Банк решает, дать ли предпринимателю кредит на открытие кафе. Без этих денег бизнеса не будет, поэтому человек подстраивается под условия банка.</p></div>
-      <div class="card rv"><div class="badge violet"><svg class="ic"><use href="#i-book"/></svg></div><h3>Духовная</h3><p>На тех, кто разделяет веру или признаёт авторитет.</p><p class="ex">Люди прислушиваются к уважаемым старшим и религиозным лидерам.</p></div>
-      <div class="card hot rv"><div class="badge"><svg class="ic"><use href="#i-landmark"/></svg></div><h3>Политическая</h3><p>На всех жителей страны. Опирается на закон и государство.</p><p class="ex">Курултай принимает закон о бюджете, и он действует для всех.</p></div>
+      <div class="card rv"><div class="badge people"><svg class="ic"><use href="#i-home"/></svg></div><h3>Семейная</h3><p>Только члены семьи.</p><p class="ex">Родители решают, когда ребёнку быть дома.</p></div>
+      <div class="card rv"><div class="badge digital"><svg class="ic"><use href="#i-coins"/></svg></div><h3>Экономическая</h3><p>Те, кто зависит от денег.</p><p class="ex">Банк решает, дать ли предпринимателю кредит на кафе. Без этих денег бизнеса не будет, и человек принимает условия банка.</p></div>
+      <div class="card rv"><div class="badge violet"><svg class="ic"><use href="#i-book"/></svg></div><h3>Духовная</h3><p>Те, кто признаёт авторитет.</p><p class="ex">Люди слушают старших и религиозных лидеров.</p></div>
+      <div class="card hot rv"><div class="badge"><svg class="ic"><use href="#i-landmark"/></svg></div><h3>Политическая</h3><p>Все жители страны. Опора — закон.</p><p class="ex">Закон о бюджете действует для всех.</p></div>
     </div>
   </div>
-  <aside class="notes">Пройти слева направо: семья, деньги, вера. Последняя карточка выделена: только политическая власть касается всех и опирается на государство.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Главный вопрос: на кого распространяется власть и на что опирается.</li>
+      <li>Пример с банком: власть через деньги, но только над теми, кто от них зависит.</li>
+      <li>Политическая власть касается всех и опирается на государство.</li>
+    </ul>
+    <p class="tr">Переход: «Отсюда признаки и функции политической власти».</p>
+  </aside>
 </section>
 
 <section class="slide" id="q1-signs" data-speaker="1" data-part="Вопрос 1" data-title="Признаки и функции">
@@ -236,102 +263,101 @@
       <div>
         <h2 class="col-title rv">Признаки <span class="pill">какая она</span></h2>
         <ul class="ladder">
-          <li class="rv"><span class="badge"><svg class="ic"><use href="#i-megaphone"/></svg></span><div><b>Публичность</b><span>действует от имени всего общества</span></div></li>
-          <li class="rv"><span class="badge"><svg class="ic"><use href="#i-crown"/></svg></span><div><b>Верховенство</b><span>её решения выше решений любой другой власти</span></div></li>
-          <li class="rv"><span class="badge"><svg class="ic"><use href="#i-globe"/></svg></span><div><b>Всеобщность</b><span>касается всех на территории страны</span></div></li>
-          <li class="rv"><span class="badge"><svg class="ic"><use href="#i-shield"/></svg></span><div><b>Законное принуждение</b><span>только государство законно применяет силу</span></div></li>
-          <li class="rv"><span class="badge"><svg class="ic"><use href="#i-layers"/></svg></span><div><b>Много ресурсов</b><span>закон, деньги, сила, информация, авторитет</span></div></li>
+          <li class="rv"><span class="badge"><svg class="ic"><use href="#i-megaphone"/></svg></span><div><b>Публичность</b><span>от имени общества</span></div></li>
+          <li class="rv"><span class="badge"><svg class="ic"><use href="#i-crown"/></svg></span><div><b>Верховенство</b><span>выше других властей</span></div></li>
+          <li class="rv"><span class="badge"><svg class="ic"><use href="#i-globe"/></svg></span><div><b>Всеобщность</b><span>для всех в стране</span></div></li>
+          <li class="rv"><span class="badge"><svg class="ic"><use href="#i-shield"/></svg></span><div><b>Законное принуждение</b><span>сила только по закону</span></div></li>
+          <li class="rv"><span class="badge"><svg class="ic"><use href="#i-layers"/></svg></span><div><b>Много ресурсов</b><span>закон, деньги, сила, информация</span></div></li>
         </ul>
       </div>
       <div>
-        <h2 class="col-title rv">Функции <span class="pill">что она делает</span></h2>
+        <h2 class="col-title rv">Функции <span class="pill">что делает</span></h2>
         <ul class="ladder">
-          <li class="rv"><span class="badge digital"><svg class="ic"><use href="#i-compass"/></svg></span><div><b>Управление</b><span>ставит цели развития и организует их выполнение</span></div></li>
-          <li class="rv"><span class="badge digital"><svg class="ic"><use href="#i-gavel"/></svg></span><div><b>Регулирование</b><span>устанавливает правила и следит за ними</span></div></li>
-          <li class="rv"><span class="badge digital"><svg class="ic"><use href="#i-link"/></svg></span><div><b>Интеграция</b><span>объединяет разные группы, снижает конфликты</span></div></li>
-          <li class="rv"><span class="badge digital"><svg class="ic"><use href="#i-shieldcheck"/></svg></span><div><b>Защита</b><span>обеспечивает безопасность, права и порядок</span></div></li>
-          <li class="rv"><span class="badge digital"><svg class="ic"><use href="#i-pie"/></svg></span><div><b>Распределение</b><span>решает, куда направить бюджет и ресурсы</span></div></li>
+          <li class="rv"><span class="badge digital"><svg class="ic"><use href="#i-compass"/></svg></span><div><b>Управление</b><span>ставит цели</span></div></li>
+          <li class="rv"><span class="badge digital"><svg class="ic"><use href="#i-gavel"/></svg></span><div><b>Регулирование</b><span>задаёт правила</span></div></li>
+          <li class="rv"><span class="badge digital"><svg class="ic"><use href="#i-link"/></svg></span><div><b>Интеграция</b><span>объединяет группы</span></div></li>
+          <li class="rv"><span class="badge digital"><svg class="ic"><use href="#i-shieldcheck"/></svg></span><div><b>Защита</b><span>безопасность и права</span></div></li>
+          <li class="rv"><span class="badge digital"><svg class="ic"><use href="#i-pie"/></svg></span><div><b>Распределение</b><span>бюджет и ресурсы</span></div></li>
         </ul>
       </div>
     </div>
   </div>
-  <aside class="notes">Признаки отвечают на вопрос «какая она», функции — «что она делает». Пример: бюджет — это функция распределения.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Признаки отвечают на вопрос «какая она», функции — «что она делает».</li>
+      <li>Законное принуждение есть только у государства.</li>
+      <li>Пример функции распределения — республиканский бюджет.</li>
+    </ul>
+    <p class="tr">Переход: «Как это выглядело в истории и выглядит сегодня».</p>
+  </aside>
 </section>
 
 <section class="slide" id="q1-history" data-speaker="1" data-part="Вопрос 1" data-title="История и сегодня">
   <div class="inner">
-    <h2 class="h-l rv">Как власть проявлялась в истории и сегодня</h2>
-    <div class="htime">
+    <h2 class="h-m rv">Как власть проявлялась в истории и сегодня</h2>
+    <div class="htime photos">
       <div class="rv">
-        <div class="dot3"><svg class="ic"><use href="#i-scroll"/></svg></div>
+        <figure class="pic"><img src="assets/img/photo/magna.webp" alt="Великая хартия вольностей, экземпляр 1215 года" loading="lazy"><figcaption>Экземпляр 1215 года. Британская библиотека</figcaption></figure>
         <div class="card">
           <div class="y grad">1215</div>
-          <p>Английские бароны заставили короля Иоанна Безземельного подписать Великую хартию вольностей.</p>
-          <p class="why">Впервые власть монарха ограничили документом: правитель тоже подчиняется закону.</p>
+          <p>Король Иоанн скрепил печатью Великую хартию вольностей. Это <span class="term" tabindex="0">один из первых<span class="tip" role="tooltip">Ещё в 1100 году король Генрих I записал свои обещания в Хартии вольностей.</span></span> документов, ограничивших власть короля.</p>
+          <p class="why">Правитель тоже подчиняется закону.</p>
         </div>
       </div>
       <div class="rv">
-        <div class="dot3"><svg class="ic"><use href="#i-yurt"/></svg></div>
+        <figure class="pic"><img src="assets/img/photo/turk.webp" alt="Мавзолей Ходжи Ахмеда Ясави в Туркестане" loading="lazy"><figcaption>Туркестан. Фото: Petar Milošević, CC BY-SA 4.0</figcaption></figure>
         <div class="card">
-          <div class="y grad">XVII–XVIII века</div>
-          <p>При Тауке-хане в Казахском ханстве действовал свод законов «Жеті жарғы» («Семь установлений»).</p>
-          <p class="why">Хан опирался не только на силу, но и на единые правила для всех жузов.</p>
+          <div class="y grad">Конец XVII века</div>
+          <p>При Тауке-хане действовал свод законов «Жеті жарғы». Столицей ханства был Туркестан.</p>
+          <p class="why">Единые правила для всех жузов.</p>
         </div>
       </div>
       <div class="rv">
-        <div class="dot3"><svg class="ic"><use href="#i-ballot"/></svg></div>
+        <figure class="pic"><img src="assets/img/photo/ballot.webp" alt="Урна для голосования на участке в Астане, 15 марта 2026 года" loading="lazy"><figcaption>Участок № 171, Астана. Фото: Nurken, CC BY-SA 4.0</figcaption></figure>
         <div class="card">
           <div class="y grad">15 марта 2026</div>
-          <p>Казахстанцы на <span class="term" tabindex="0">референдуме<span class="tip" role="tooltip">Всенародное голосование по важному вопросу, например по Конституции.</span></span> приняли новую Конституцию: <b><span data-count="87.15" data-dec="2">87,15</span>% «за»</b> при явке 73,12%.</p>
-          <p class="why">Высший закон утвердил сам народ: источник политической власти — народ.</p>
+          <p>Новую Конституцию приняли на <span class="term" tabindex="0">референдуме<span class="tip" role="tooltip">Всенародное голосование по важному вопросу.</span></span>: <b><span data-count="87.15" data-dec="2">87,15</span>% «за»</b>, явка 73,12%.</p>
+          <p class="why">Источник власти — народ.</p>
         </div>
       </div>
     </div>
-    <p class="src rv">Данные референдума: <a href="https://tengrinews.kz/article/vstupila-silu-konstitutsiya-2026-ona-menyaet-jizni-4210/">Tengrinews</a></p>
+    <p class="src rv">Источники: <a href="https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/magna-carta/">The National Archives (UK)</a>, <a href="https://kazpravda.kz/n/zhet-zhary-svod-zakonov-velikoy-stepi/">Казахстанская правда</a>, <a href="https://kapital.kz/gosudarstvo/149885/novaya-konstituciya-kazahstana-vstupila-v-silu.html">Kapital.kz</a></p>
   </div>
-  <aside class="notes">Три точки на линии: от ограничения короля к праву степи и к референдуму 2026 года. Вывод: власть всё больше опирается на закон и согласие народа.</aside>
-</section>
-
-<section class="slide" id="q1-game" data-speaker="1" data-part="Вопрос 1" data-title="Задание: политическая или нет">
-  <div class="inner">
-    <div class="game-head rv"><div class="badge"><svg class="ic"><use href="#i-question"/></svg></div><h2 class="h-m">Политическая власть или нет?</h2></div>
-    <div class="quizcard rv" data-game="political"></div>
-    <p class="small muted center rv" style="margin-top:1rem">Зал отвечает, спикер нажимает вариант</p>
-  </div>
-  <aside class="notes">Задать вопрос залу, выслушать пару ответов, потом нажать. Подсказка: касается ли решение всего общества.</aside>
+  <aside class="notes">
+    <ul>
+      <li>1215: хартию скрепили печатью, а не подписали. Короля впервые ограничили документом.</li>
+      <li>Ещё раньше, в 1100 году, свои обещания записал Генрих I, поэтому говорим «один из первых».</li>
+      <li>Степь: Тауке-хан опирался не только на силу, но и на общий свод законов.</li>
+      <li>2026: высший закон утвердил сам народ.</li>
+    </ul>
+    <p class="tr">Переход: «Теперь второй вопрос: из чего состоит власть».</p>
+  </aside>
 </section>
 
 <!-- ===================== ВОПРОС 2 ===================== -->
 
-<section class="slide dark opener" id="q2" data-speaker="1" data-part="Вопрос 2" data-title="Вопрос 2: структура власти">
-  <svg class="net" data-net="b" aria-hidden="true"></svg>
-  <div class="inner">
-    <div class="op-grid">
-      <div>
-        <div class="big-n">02</div>
-        <h2 class="rv">Структура власти и механизмы её осуществления</h2>
-        <p class="q rv">Кто властвует, над кем, на что опирается и какими способами добивается своего.</p>
-      </div>
-      <div class="op-art rv"><div class="disc"><svg class="ic"><use href="#i-layers"/></svg></div><div class="mini m1"><svg class="ic"><use href="#i-coins"/></svg></div><div class="mini m2"><svg class="ic"><use href="#i-shield"/></svg></div><div class="mini m3"><svg class="ic"><use href="#i-megaphone"/></svg></div></div>
-    </div>
-  </div>
-</section>
-
 <section class="slide" id="q2-flow" data-speaker="1" data-part="Вопрос 2" data-title="Субъект и объект">
   <div class="inner">
+    <p class="qline rv"><b>02</b>Структура власти и механизмы её осуществления</p>
     <h2 class="h-l rv">Из чего состоят властные отношения</h2>
     <div class="flow">
-      <div class="st rv"><div class="badge state"><svg class="ic"><use href="#i-landmark"/></svg></div><b>Субъект</b><span>кто властвует: президент, парламент, правительство, партия</span></div>
+      <div class="st rv"><div class="badge state"><svg class="ic"><use href="#i-landmark"/></svg></div><b>Субъект</b><span>кто властвует</span></div>
       <div class="ar rv"></div>
-      <div class="st rv"><div class="badge digital"><svg class="ic"><use href="#i-coins"/></svg></div><b>Ресурсы</b><span>на что опирается: закон, деньги, сила, информация</span></div>
+      <div class="st rv"><div class="badge digital"><svg class="ic"><use href="#i-coins"/></svg></div><b>Ресурсы</b><span>на что опирается</span></div>
       <div class="ar rv"></div>
-      <div class="st rv"><div class="badge violet"><svg class="ic"><use href="#i-sliders"/></svg></div><b>Механизм</b><span>как действует: убеждает, поощряет, принуждает</span></div>
+      <div class="st rv"><div class="badge violet"><svg class="ic"><use href="#i-sliders"/></svg></div><b>Механизм</b><span>как действует</span></div>
       <div class="ar rv"></div>
-      <div class="st rv"><div class="badge people"><svg class="ic"><use href="#i-users"/></svg></div><b>Объект</b><span>на кого направлена: граждане, группы, общество</span></div>
+      <div class="st rv"><div class="badge people"><svg class="ic"><use href="#i-users"/></svg></div><b>Объект</b><span>на кого направлена</span></div>
     </div>
-    <div class="feedback rv"><svg class="ic"><use href="#i-repeat"/></svg>Обратная связь: объект отвечает поддержкой, равнодушием или протестом. Без согласия большинства власть долго не держится.</div>
+    <div class="feedback rv"><svg class="ic"><use href="#i-repeat"/></svg>Обратная связь: поддержка, равнодушие или протест.</div>
   </div>
-  <aside class="notes">Читать схему слева направо на примере: Правительство (субъект) использует бюджет (ресурс), чтобы поощрить (механизм) бизнес (объект).</aside>
+  <aside class="notes">
+    <ul>
+      <li>Пример слева направо: Правительство (субъект) через бюджет (ресурс) поощряет (механизм) малый бизнес (объект).</li>
+      <li>Объект отвечает: без согласия большинства власть долго не держится.</li>
+    </ul>
+    <p class="tr">Переход: «Подробнее о ресурсах — на примерах из Казахстана и мира».</p>
+  </aside>
 </section>
 
 <section class="slide" id="q2-res" data-speaker="1" data-part="Вопрос 2" data-title="Ресурсы власти">
@@ -339,72 +365,79 @@
     <div class="headrow">
       <div>
         <h2 class="h-l rv">Ресурсы власти</h2>
-        <p class="lead rv">Нажмите на карточку, чтобы открыть пример.</p>
+        <p class="lead rv">Нажмите на карточку.</p>
       </div>
     </div>
-    <div class="grid6" data-tiles>
-      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge digital"><svg class="ic"><use href="#i-coins"/></svg></div><h3>Экономический</h3><p>Деньги, природные богатства, контроль над производством.</p><span class="more">Открыть пример</span><p class="ex">1973 год: арабские страны-экспортёры нефти ввели <span class="term" tabindex="0">эмбарго<span class="tip" role="tooltip">Запрет на торговлю с какой-либо страной.</span></span> против США и ряда стран Запада. Цена нефти выросла примерно в четыре раза.</p></button>
-      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge red"><svg class="ic"><use href="#i-shield"/></svg></div><h3>Силовой</h3><p>Армия, полиция, спецслужбы. Право на законное принуждение.</p><span class="more">Открыть пример</span><p class="ex">Январь 2022 года в Казахстане: после массовых беспорядков вводились чрезвычайное положение и комендантский час, по запросу президента временно прибыли силы ОДКБ.</p></button>
-      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge state"><svg class="ic"><use href="#i-scales"/></svg></div><h3>Правовой</h3><p>Конституция и законы, которые задают правила для всех.</p><span class="more">Открыть пример</span><p class="ex">Статья 43 Конституции Казахстана: президент избирается на 7 лет и только один раз. Власть ограничена самим законом.</p></button>
-      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge people"><svg class="ic"><use href="#i-users"/></svg></div><h3>Социальный</h3><p>Пенсии, пособия, образование. Улучшая жизнь, власть получает поддержку.</p><span class="more">Открыть пример</span><p class="ex">«Нацфонд — детям» с 2024 года: половина инвестиционного дохода Национального фонда ежегодно делится между детьми-гражданами до 18 лет.</p></button>
-      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge violet"><svg class="ic"><use href="#i-megaphone"/></svg></div><h3>Информационный</h3><p>Знания, СМИ, умение донести свою позицию.</p><span class="more">Открыть пример</span><p class="ex">Франклин Рузвельт в 1933–1944 годах выступал по радио с «беседами у камина» и объяснял решения прямо американцам.</p></button>
-      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge"><svg class="ic"><use href="#i-star"/></svg></div><h3>Символический</h3><p>Авторитет, традиции, моральный пример.</p><span class="more">Открыть пример</span><p class="ex">В 1930 году Махатма Ганди без армии и должности повёл индийцев в Соляной поход против британского налога на соль.</p></button>
+    <div class="grid6" data-tiles data-detail="resDetail">
+      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge digital"><svg class="ic"><use href="#i-coins"/></svg></div><h3>Экономический</h3><p>Деньги и ресурсы.</p><span class="more">Открыть пример</span><span class="ex">Фонд «Даму» оплачивает часть ставки по кредитам малого бизнеса.<span class="whyl">Почему важно: деньги государства направляют развитие бизнеса.</span></span></button>
+      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge red"><svg class="ic"><use href="#i-shield"/></svg></div><h3>Силовой</h3><p>Полиция, армия, Нацгвардия.</p><span class="more">Открыть пример</span><span class="ex">2020 год, пандемия: с 16 марта чрезвычайное положение. С 19 марта Алматы и Нур-Султан закрыты на карантин, на въездах блокпосты.<span class="whyl">Почему важно: свободу ограничили по закону ради безопасности.</span></span></button>
+      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge state"><svg class="ic"><use href="#i-scales"/></svg></div><h3>Правовой</h3><p>Конституция и законы.</p><span class="more">Открыть пример</span><span class="ex">Закон «О защите прав потребителей»: непродовольственный товар можно обменять в течение 14 дней. Нет замены — вернут деньги.<span class="whyl">Почему важно: закон защищает покупателя без суда и силы.</span></span></button>
+      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge people"><svg class="ic"><use href="#i-users"/></svg></div><h3>Социальный</h3><p>Пенсии, пособия, выплаты.</p><span class="more">Открыть пример</span><span class="ex">«Нацфонд — детям»: с 2024 года половина инвестиционного дохода фонда ежегодно делится поровну между детьми до 18 лет.<span class="whyl">Почему важно: забота о людях укрепляет доверие к власти.</span></span></button>
+      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge violet"><svg class="ic"><use href="#i-megaphone"/></svg></div><h3>Информационный</h3><p>СМИ и свои каналы.</p><span class="more">Открыть пример</span><span class="ex"><img class="tpic" src="assets/img/photo/akorda.webp" alt="Резиденция Акорда в Астане" loading="lazy">Акорда ведёт официальный Telegram-канал и канал в мессенджере Aitu.<span class="whyl">Почему важно: власть обращается к людям напрямую.</span></span></button>
+      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge"><svg class="ic"><use href="#i-star"/></svg></div><h3>Символический</h3><p>Авторитет и пример.</p><span class="more">Открыть пример</span><span class="ex"><img class="tpic" src="assets/img/photo/robben.webp" alt="Тюрьма на острове Роббен" loading="lazy">Нельсон Мандела провёл в заключении 27 лет. В 1993 году получил Нобелевскую премию мира, в 1994 стал президентом ЮАР.<span class="whyl">Почему важно: авторитет ведёт людей и без должности.</span></span></button>
     </div>
-    <p class="src rv">«Нацфонд — детям»: <a href="https://bizmedia.kz/2024-08-09-kak-ispolzovat-dengi-po-programme-naczfond-detyam-poshagovaya-instrukcziya/">Bizmedia.kz со ссылкой на ЕНПФ</a></p>
+    <div class="tile-detail rv" id="resDetail" aria-live="polite"><p class="muted">Выберите ресурс — здесь появится пример и почему он важен.</p></div>
+    <p class="src rv">Источники: <a href="https://tengrinews.kz/kazakhstan_news/fond-damu-nachal-priem-zayavok-subsidirovanie-kreditov-msb-562425/">Tengrinews</a>, <a href="https://faolex.fao.org/docs/pdf/kaz195368.pdf">Указ № 285</a>, <a href="https://www.nur.kz/health/coronavirus/1846044-karantin-nacal-dejstvovat-v-almaty-i-nur-sultane/">Nur.kz</a>, <a href="https://adilet.zan.kz/rus/docs/Z100000274_">Әділет</a>, <a href="https://www.gov.kz/situations/718/intro?lang=ru">gov.kz</a>, <a href="https://kazpravda.kz/n/novosti-akordy-teper-dostupny-v-messendzhere-aitu/">Казправда</a>, <a href="https://www.nobelprize.org/prizes/peace/1993/summary/">nobelprize.org</a>. Фото: Vyacheslav Bukharov, Moheen Reeyad, CC BY-SA 4.0</p>
   </div>
-  <aside class="notes">Назвать все шесть, открыть 2–3 примера. Лучше всего заходят нефтяное эмбарго и Ганди.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Назвать все шесть ресурсов, открыть 2–3 карточки.</li>
+      <li>«Даму»: государство влияет на бизнес деньгами, а не приказом.</li>
+      <li>Пандемия 2020: силовой ресурс применили по Указу № 285, то есть по закону.</li>
+      <li>Мандела: 18 из 27 лет он провёл на острове Роббен (на фото).</li>
+    </ul>
+    <p class="tr">Переход: «Ресурсы есть, но как власть их применяет? Пять механизмов».</p>
+  </aside>
 </section>
 
 <section class="slide" id="q2-mech" data-speaker="1" data-part="Вопрос 2" data-title="Механизмы власти">
   <div class="inner">
     <h2 class="h-m rv">Пять способов осуществлять власть</h2>
     <div class="mech">
-      <div class="rv"><svg class="ic"><use href="#i-chat"/></svg><div><b>Убеждение</b><span>аргументы и факты</span></div></div>
-      <div class="rv"><svg class="ic"><use href="#i-gift"/></svg><div><b>Поощрение</b><span>выгода за поведение</span></div></div>
-      <div class="rv"><svg class="ic"><use href="#i-alert"/></svg><div><b>Принуждение</b><span>угроза наказания</span></div></div>
-      <div class="rv"><svg class="ic"><use href="#i-award"/></svg><div><b>Авторитет</b><span>уважение к лидеру</span></div></div>
+      <div class="rv"><svg class="ic"><use href="#i-chat"/></svg><div><b>Убеждение</b><span>аргументы</span></div></div>
+      <div class="rv"><svg class="ic"><use href="#i-gift"/></svg><div><b>Поощрение</b><span>выгода</span></div></div>
+      <div class="rv"><svg class="ic"><use href="#i-alert"/></svg><div><b>Принуждение</b><span>наказание</span></div></div>
+      <div class="rv"><svg class="ic"><use href="#i-award"/></svg><div><b>Авторитет</b><span>уважение</span></div></div>
       <div class="rv"><svg class="ic"><use href="#i-puppet"/></svg><div><b>Манипуляция</b><span>скрытое влияние</span></div></div>
     </div>
     <div class="quizcard rv" data-game="method"></div>
   </div>
-  <aside class="notes">Назвать пять механизмов, потом вместе с залом определить механизм в примерах. Манипуляция — мостик к пятому вопросу про соцсети.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Назвать пять механизмов, разобрать с залом 1–2 ситуации.</li>
+      <li>Манипуляция — скрытое влияние, мостик к пятому вопросу.</li>
+    </ul>
+    <p class="tr">Переход: «Передаю слово Ануару: почему люди вообще подчиняются власти».</p>
+  </aside>
 </section>
 
-<!-- ===================== ВОПРОС 3 ===================== -->
-
-<section class="slide dark opener" id="q3" data-speaker="2" data-part="Вопрос 3" data-title="Вопрос 3: легитимность">
-  <svg class="net" data-net="c" aria-hidden="true"></svg>
-  <div class="inner">
-    <div class="op-grid">
-      <div>
-        <div class="big-n">03</div>
-        <h2 class="rv">Легитимность и легальность власти</h2>
-        <p class="q rv">Чем отличаются эти понятия и почему люди вообще подчиняются власти.</p>
-      </div>
-      <div class="op-art rv"><div class="disc"><svg class="ic"><use href="#i-heart"/></svg></div><div class="mini m1"><svg class="ic"><use href="#i-doc"/></svg></div><div class="mini m2"><svg class="ic"><use href="#i-users"/></svg></div><div class="mini m3"><svg class="ic"><use href="#i-crown"/></svg></div></div>
-    </div>
-  </div>
-</section>
+<!-- ===================== СПИКЕР 2: ВОПРОС 3 ===================== -->
 
 <section class="slide" id="q3-venn" data-speaker="2" data-part="Вопрос 3" data-title="Легальность и легитимность">
   <div class="inner">
-    <h2 class="h-l rv center">Легальность и легитимность</h2>
-    <div class="venn-wrap" style="margin-top:1.2rem">
+    <p class="qline rv"><b>03</b>Легитимность и легальность власти</p>
+    <div class="venn-wrap" style="margin-top:0.6rem">
       <div class="vside rv">
-        <div class="card"><h3><svg class="ic" style="color:#3657d6"><use href="#i-doc"/></svg>Легальность</h3><p>Власть получена и действует по закону. Есть документы, выборы прошли по правилам.</p><p class="q">Оценка юриста</p></div>
+        <div class="card"><h3><svg class="ic" style="color:#3657d6"><use href="#i-doc"/></svg>Легальность</h3><p>Власть получена и действует по закону.</p><p class="q">Оценка юриста</p></div>
       </div>
       <div class="venn rv">
         <div class="c l"><b>Закон</b><span>по правилам</span></div>
-        <div class="c r"><b>Доверие</b><span>признание людей</span></div>
+        <div class="c r"><b>Доверие</b><span>признание</span></div>
         <div class="mid"><svg class="ic"><use href="#i-star"/></svg>Устойчивая власть</div>
       </div>
       <div class="vside r rv">
-        <div class="card"><h3><svg class="ic" style="color:#0b9b72"><use href="#i-heart"/></svg>Легитимность</h3><p>Люди признают власть и согласны ей подчиняться. Есть доверие и согласие.</p><p class="q">Оценка общества</p></div>
+        <div class="card"><h3><svg class="ic" style="color:#0b9b72"><use href="#i-heart"/></svg>Легитимность</h3><p>Люди признают власть и согласны подчиняться.</p><p class="q">Оценка общества</p></div>
       </div>
     </div>
-    <p class="lead rv center" style="margin:1.4rem auto 0;color:var(--ink)">Одно не гарантирует другого. Устойчива та власть, у которой есть и то, и другое.</p>
+    <p class="lead rv center" style="margin:1.4rem auto 0;color:var(--ink)">Одно не гарантирует другого.</p>
   </div>
-  <aside class="notes">Простой способ запомнить: легальность — по бумагам, легитимность — в головах людей. Устойчивая власть там, где круги пересекаются.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Легальность — по бумагам, легитимность — в головах людей.</li>
+      <li>Устойчивая власть там, где круги пересекаются.</li>
+    </ul>
+    <p class="tr">Переход: «Проверим на реальных примерах: четыре сочетания».</p>
+  </aside>
 </section>
 
 <section class="slide" id="q3-matrix" data-speaker="2" data-part="Вопрос 3" data-title="Четыре сочетания">
@@ -415,15 +448,22 @@
       <div class="ax rv"><span>легально</span></div>
       <div class="ax rv"><span>нелегально</span></div>
       <div class="ax rv"><span>легитимно</span></div>
-      <div class="card good rv"><div class="badge"><svg class="ic"><use href="#i-check"/></svg></div><div><b>Устойчивая власть</b><p>Правительство после выборов, итоги которых приняли и победители, и проигравшие.</p></div></div>
-      <div class="card rv"><div class="badge people"><svg class="ic"><use href="#i-mic"/></svg></div><div><b>Признание без закона</b><p>1940 год: де Голль возглавил «Свободную Францию» из Лондона. По закону он не был главой страны, но многие французы видели лидера в нём.</p></div></div>
+      <div class="card good rv"><div class="badge"><svg class="ic"><use href="#i-check"/></svg></div><div><b>Устойчивая власть</b><p>Финляндия, 2024: проигравший второй тур кандидат сразу поздравил победителя.</p></div></div>
+      <div class="card rv"><div class="badge people"><svg class="ic"><use href="#i-mic"/></svg></div><div><b>Признание без закона</b><p>1940: де Голль из Лондона призвал французов бороться. Режим Виши заочно приговорил его к смерти.</p></div></div>
       <div class="ax rv"><span>нелегитимно</span></div>
-      <div class="card rv"><div class="badge state"><svg class="ic"><use href="#i-doc"/></svg></div><div><b>Закон без доверия</b><p>Шри-Ланка, 2022 год: законно избранный президент Готабая Раджапакса после кризиса и массовых протестов бежал из страны и ушёл в отставку.</p></div></div>
-      <div class="card bad rv"><div class="badge"><svg class="ic"><use href="#i-x"/></svg></div><div><b>Ни закона, ни доверия</b><p>Мьянма, 1 февраля 2021 года: военные захватили власть, в ответ начались массовые протесты.</p></div></div>
+      <div class="card rv"><div class="badge state"><svg class="ic"><use href="#i-doc"/></svg></div><div><b>Закон без доверия</b><p>Шри-Ланка, 2022: законно избранный президент после массовых протестов уехал и ушёл в отставку.</p></div></div>
+      <div class="card bad rv"><div class="badge"><svg class="ic"><use href="#i-x"/></svg></div><div><b>Ни закона, ни доверия</b><p>Мьянма, 1 февраля 2021: военные задержали лидеров страны и захватили власть.</p></div></div>
     </div>
-    <p class="src rv">Шри-Ланка: <a href="https://meduza.io/news/2022/07/14/prezident-shri-lanki-bezhavshiy-iz-strany-iz-za-protestov-prislal-imeyl-o-svoey-otstavke">Meduza со ссылкой на Reuters</a></p>
+    <p class="src rv">Источники: <a href="https://valtioneuvosto.fi/en/-/1410853/confirmed-results-of-the-presidential-election-now-available-online">Правительство Финляндии</a>, <a href="https://www.pbs.org/newshour/world/alexander-stubb-finlands-former-prime-minister-wins-presidency-after-runoff-vote">AP</a>, <a href="https://www.historytoday.com/archive/months-past/charles-de-gaulle-sentenced-death">History Today</a>, <a href="https://meduza.io/news/2022/07/14/prezident-shri-lanki-bezhavshiy-iz-strany-iz-za-protestov-prislal-imeyl-o-svoey-otstavke">Meduza (Reuters)</a>, <a href="https://myanmar.un.org/en/node/109983">ООН</a></p>
   </div>
-  <aside class="notes">Главный пример — Шри-Ланка: закон был на стороне президента, но доверие он потерял, и власть рухнула.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Финляндия, 11 февраля 2024: Хаависто признал поражение и поздравил Стубба. Итог приняли обе стороны.</li>
+      <li>Де Голль: законной должности не было, режим Виши осудил его заочно, но со временем французы признали его лидером.</li>
+      <li>Главный пример — Шри-Ланка: закон был на стороне президента, доверия не было.</li>
+    </ul>
+    <p class="tr">Переход: «А может ли технология сама дать доверие? Учебный кейс».</p>
+  </aside>
 </section>
 
 <section class="slide" id="q3-evote" data-speaker="2" data-part="Вопрос 3" data-title="Кейс: электронные выборы">
@@ -436,70 +476,76 @@
         <div class="tag t2"><svg class="ic"><use href="#i-eye"/></svg>нет проверки</div>
       </div>
       <div>
-        <p class="kicker rv"><svg class="ic"><use href="#i-book"/></svg>Кейс с занятия по политологии</p>
-        <h2 class="h-m rv">Блокчейн надёжен. Почему же половина страны не признала выборы?</h2>
+        <p class="fake rv"><svg class="ic"><use href="#i-alert"/></svg>Учебный кейс, ситуация вымышленная</p>
+        <h2 class="h-m rv">Блокчейн надёжен. Почему половина страны не признала выборы?</h2>
         <ol class="chain">
-          <li class="ok rv">Голосование перевели онлайн на блокчейн: данные изменить невозможно.</li>
-          <li class="x rv">Код системы закрыт, серверы проверяют только госорганы.</li>
-          <li class="x rv">Избиратель не может сам проверить, куда ушёл его голос.</li>
-          <li class="x rv">Выборы легальны, но не легитимны: половина граждан не признала итог.</li>
-          <li class="ok rv">Решение: открытый код, независимый аудит, проверка своего голоса.</li>
+          <li class="ok rv">Голоса хранятся в блокчейне, изменить их нельзя.</li>
+          <li class="x rv">Код закрыт, избиратель не может проверить свой голос.</li>
+          <li class="x rv">Выборы легальны, но половина граждан не верит итогу.</li>
+          <li class="ok rv">Решение: открытый код, аудит, проверка своего голоса.</li>
         </ol>
+        <p class="real rv"><b>В жизни:</b> в Эстонии голосуют онлайн с 2005 года. В 2023 году так подано около 51% голосов.</p>
       </div>
     </div>
+    <p class="src rv">Эстония: <a href="https://www.id.ee/index.php?id=31010">id.ee</a>, <a href="https://news.err.ee/1608906230/research-education">ERR</a></p>
   </div>
-  <aside class="notes">Связь с IT: технически надёжная система не равна доверию. Без прозрачности нет легитимности.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Сразу сказать: кейс учебный, страна и выборы придуманы.</li>
+      <li>Связь с IT: надёжная технология ещё не значит доверие людей.</li>
+      <li>Эстония — реальный пример, но и там часть политиков оспаривала онлайн-голосование в суде. Доверие нужно заслуживать открытостью.</li>
+    </ul>
+    <p class="tr">Переход: «Почему люди подчиняются власти? Ответ Макса Вебера».</p>
+  </aside>
 </section>
 
 <section class="slide" id="q3-weber" data-speaker="2" data-part="Вопрос 3" data-title="Типы господства по Веберу">
   <div class="inner">
     <h2 class="h-l rv">Почему люди подчиняются: три типа по Веберу</h2>
     <div class="grid3 weber" style="margin-top:1.4rem">
-      <div class="card top rv"><div class="badge violet"><svg class="ic"><use href="#i-crown"/></svg></div><h3>Традиционное</h3><p class="why">«Так было всегда»</p><p>Власть передаётся по наследству и освящена обычаем.</p><p class="ex">Карл III стал королём в 2022 году после смерти матери. В Казахском ханстве ханами становились потомки Чингисхана.</p></div>
-      <div class="card top rv"><div class="badge digital"><svg class="ic"><use href="#i-star"/></svg></div><h3>Харизматическое</h3><p class="why">«Мы верим лидеру»</p><p>Подчиняются из-за личных качеств лидера, его <span class="term" tabindex="0">харизмы<span class="tip" role="tooltip">Особая притягательность человека, из-за которой ему верят и за ним идут.</span></span>.</p><p class="ex">Махатма Ганди, Шарль де Голль. Слабое место: уходит лидер — слабеет и власть.</p></div>
-      <div class="card top rv"><div class="badge state"><svg class="ic"><use href="#i-doc"/></svg></div><h3>Легальное</h3><p class="why">«Так написано в законе»</p><p>Подчиняются правилам и должности, а не человеку.</p><p class="ex">Курултай избран 23 августа 2026 года на 5 лет. Чиновник выдаёт справку по регламенту.</p></div>
+      <div class="card top rv"><div class="badge violet"><svg class="ic"><use href="#i-crown"/></svg></div><h3>Традиционное</h3><p class="why">«Так было всегда»</p><p class="ex">Карл III стал королём в 2022 году после смерти матери.</p></div>
+      <div class="card top rv"><div class="badge digital"><svg class="ic"><use href="#i-star"/></svg></div><h3>Харизматическое</h3><p class="why">«Мы верим лидеру»</p><p class="ex">Новая Зеландия, 2017: после прихода Джасинды Ардерн СМИ писали о «джасиндомании».</p></div>
+      <div class="card top rv"><div class="badge state"><svg class="ic"><use href="#i-doc"/></svg></div><h3>Легальное</h3><p class="why">«Так написано в законе»</p><p class="ex">Курултай избран 23 августа 2026 года по закону о выборах.</p></div>
     </div>
-    <p class="lead rv" style="margin-top:1.3rem;font-size:1.05rem;color:var(--ink)">В жизни типы смешаны: избранный президент действует по закону, но может обладать и харизмой.</p>
+    <p class="src rv">Источники: <a href="https://www.sbs.com.au/news/article/who-is-jacinda-ardern-meet-new-zealands-new-pm/u83fnej94">SBS News</a>, <a href="https://www.gov.kz/memleket/entities/ksrk/press/news/details/1159830">Конституция РК</a></p>
   </div>
-  <aside class="notes">Для каждого типа одна фраза в кавычках. В современных государствах главный тип — легальный.</aside>
-</section>
-
-<section class="slide" id="q3-game" data-speaker="2" data-part="Вопрос 3" data-title="Задание: тип по Веберу">
-  <div class="inner">
-    <div class="game-head rv"><div class="badge"><svg class="ic"><use href="#i-question"/></svg></div><h2 class="h-m">Какой это тип господства?</h2></div>
-    <div class="quizcard rv" data-game="weber"></div>
-    <p class="small muted center rv" style="margin-top:1rem">Зал отвечает, спикер нажимает вариант</p>
-  </div>
+  <aside class="notes">
+    <ul>
+      <li>Для каждого типа — одна фраза в кавычках.</li>
+      <li>Харизматическая власть держится на личности: уходит лидер — слабеет и власть.</li>
+      <li>В современных государствах главный тип — легальный, но в жизни типы смешаны.</li>
+    </ul>
+    <p class="tr">Переход: «Легальная власть держится на правилах. Главное из них — разделение властей».</p>
+  </aside>
 </section>
 
 <!-- ===================== ВОПРОС 4 ===================== -->
 
-<section class="slide dark opener" id="q4" data-speaker="2" data-part="Вопрос 4" data-title="Вопрос 4: разделение властей">
-  <svg class="net" data-net="d" aria-hidden="true"></svg>
-  <div class="inner">
-    <div class="op-grid">
-      <div>
-        <div class="big-n">04</div>
-        <h2 class="rv">Государственная власть и её разделение</h2>
-        <p class="q rv">Ветви власти, их функции и устройство Казахстана по Конституции 2026 года.</p>
-      </div>
-      <div class="op-art rv"><div class="disc"><svg class="ic"><use href="#i-scales"/></svg></div><div class="mini m1"><svg class="ic"><use href="#i-landmark"/></svg></div><div class="mini m2"><svg class="ic"><use href="#i-briefcase"/></svg></div><div class="mini m3"><svg class="ic"><use href="#i-gavel"/></svg></div></div>
-    </div>
-  </div>
-</section>
-
 <section class="slide" id="q4-idea" data-speaker="2" data-part="Вопрос 4" data-title="Идея разделения властей">
   <div class="inner">
-    <p class="kicker rv"><svg class="ic"><use href="#i-book"/></svg>Шарль Монтескьё, «О духе законов», 1748</p>
-    <p class="quote rv">Если одни и те же люди пишут законы, исполняют их и судят, <mark>свобода исчезает</mark>.</p>
-    <div class="branches">
-      <div class="branch rv"><svg class="ic big"><use href="#i-landmark"/></svg><h3>Законодательная</h3><p>Принимает законы, утверждает отчёты об исполнении бюджета, контролирует правительство.</p></div>
-      <div class="branch rv"><svg class="ic big"><use href="#i-briefcase"/></svg><h3>Исполнительная</h3><p>Исполняет законы и бюджет, руководит министерствами и акиматами.</p></div>
-      <div class="branch rv"><svg class="ic big"><use href="#i-scales"/></svg><h3>Судебная</h3><p>Разрешает споры, защищает права граждан, проверяет законность решений.</p></div>
+    <p class="qline rv"><b>04</b>Государственная власть и её разделение</p>
+    <div class="idea-grid">
+      <div>
+        <p class="quote rv">Если одни и те же люди пишут законы, исполняют их и судят, <mark>свобода исчезает</mark>.</p>
+        <p class="cite rv">Мысль Шарля Монтескьё, «О духе законов», 1748</p>
+        <div class="branches">
+          <div class="branch rv"><svg class="ic big"><use href="#i-landmark"/></svg><h3>Законодательная</h3><p>принимает законы</p></div>
+          <div class="branch rv"><svg class="ic big"><use href="#i-briefcase"/></svg><h3>Исполнительная</h3><p>исполняет законы</p></div>
+          <div class="branch rv"><svg class="ic big"><use href="#i-scales"/></svg><h3>Судебная</h3><p>разрешает споры</p></div>
+        </div>
+      </div>
+      <figure class="pic tall rv"><img src="assets/img/photo/esprit.webp" alt="Титульный лист книги «О духе законов», 1748" loading="lazy"><figcaption>Первое издание, Женева, 1748</figcaption></figure>
     </div>
-    <p class="muted rv" style="margin-top:1.2rem">В Конституции Казахстана это статья 4: власть едина, но делится на три ветви, которые взаимодействуют.</p>
+    <p class="muted rv" style="margin-top:1rem">Конституция РК, статья 4: власть едина, но делится на три ветви.</p>
   </div>
-  <aside class="notes">Государственная власть одна, но её делят, чтобы ни у кого не было всей власти сразу. Мысль Монтескьё пересказать своими словами.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Мысль Монтескьё пересказать своими словами (книга XI, глава 6).</li>
+      <li>Власть одна, но её делят, чтобы ни у кого не было всей власти сразу.</li>
+      <li>На фото — настоящий титульный лист первого издания.</li>
+    </ul>
+    <p class="tr">Переход: «Как это устроено в Казахстане по Конституции 2026 года».</p>
+  </aside>
 </section>
 
 <section class="slide" id="q4-scheme" data-speaker="2" data-part="Вопрос 4" data-title="Схема власти Казахстана">
@@ -507,7 +553,7 @@
     <h2 class="h-m rv">Власть в Казахстане по Конституции 2026 года</h2>
     <div class="org">
       <div class="org-map rv" id="scheme">
-        <button class="obtn top" type="button" data-branch="president" aria-pressed="false"><svg class="ic"><use href="#i-flag"/></svg><div><b>Президент</b><span>глава государства, вице-президент</span></div></button>
+        <button class="obtn top" type="button" data-branch="president" aria-pressed="false"><svg class="ic"><use href="#i-flag"/></svg><div><b>Президент</b><span>глава государства</span></div></button>
         <div class="org-row three">
           <button class="obtn" type="button" data-branch="kurultai" aria-pressed="false"><svg class="ic"><use href="#i-landmark"/></svg><div><b>Курултай</b><span>законодательная</span></div></button>
           <button class="obtn" type="button" data-branch="government" aria-pressed="false"><svg class="ic"><use href="#i-briefcase"/></svg><div><b>Правительство</b><span>исполнительная</span></div></button>
@@ -515,134 +561,121 @@
         </div>
         <div class="org-row two">
           <button class="obtn dash" type="button" data-branch="constcourt" aria-pressed="false"><svg class="ic"><use href="#i-const"/></svg><div><b>Конституционный суд</b><span>охраняет Конституцию</span></div></button>
-          <button class="obtn dash" type="button" data-branch="halyk" aria-pressed="false"><svg class="ic"><use href="#i-users"/></svg><div><b>Халық Кеңесі</b><span>консультативный орган</span></div></button>
+          <button class="obtn dash" type="button" data-branch="halyk" aria-pressed="false"><svg class="ic"><use href="#i-users"/></svg><div><b>Халық Кеңесі</b><span>консультативный</span></div></button>
         </div>
-        <p class="small muted">Пунктиром отмечены органы, которые не входят в три ветви, но влияют на них.</p>
       </div>
       <div class="org-info rv" id="branchInfo" aria-live="polite">
         <h3>Нажмите на орган</h3>
-        <p class="muted">Справа появятся его полномочия по новой Конституции. С 1 июля 2026 года Сенат и Мажилис прекратили работу, вместо них действует однопалатный Курултай.</p>
+        <p class="muted">Справа появятся его полномочия.</p>
+        <p class="was"><b>1995</b> Сенат и Мажилис <span>→</span> <b>1 июля 2026</b> однопалатный Курултай</p>
       </div>
     </div>
   </div>
-  <aside class="notes">Кликнуть Президент, Курултай, Конституционный суд. Подчеркнуть новое: однопалатный Курултай вместо Сената и Мажилиса, появился вице-президент.</aside>
-</section>
-
-<section class="slide" id="q4-kurultai" data-speaker="2" data-part="Вопрос 4" data-title="Выборы в Курултай">
-  <div class="inner">
-    <h2 class="h-m rv">Курултай: первые выборы 23 августа 2026 года</h2>
-    <div class="hemi-wrap">
-      <svg class="hemi rv" id="hemi" viewBox="0 0 400 215" role="img" aria-label="Распределение 145 мест в Курултае по партиям"></svg>
-      <div>
-        <ul class="parties" id="parties"></ul>
-        <div class="stats rv">
-          <div class="stat"><b data-count="145">145</b><span>депутатов</span></div>
-          <div class="stat"><b><span data-count="74.08" data-dec="2">74,08</span>%</b><span>явка</span></div>
-          <div class="stat"><b><span data-count="5">5</span> лет</b><span>срок</span></div>
-        </div>
-      </div>
-    </div>
-    <p class="src rv">Источники: <a href="https://kapital.kz/naznacheniya/152301/olzhas-bektenov-sohranil-post-premer-ministra.html">Kapital.kz</a>, <a href="https://www.nur.kz/society/2417928-kak-raspredelilis-mandaty-partiy-v-kurultae-posle-vyborov/">Nur.kz</a></p>
-  </div>
-  <aside class="notes">Курултай избирается только по партийным спискам. Пять партий, у «Әділет» большинство — 110 мест из 145.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Кликнуть Президент, Курултай, Конституционный суд.</li>
+      <li>Главное новое: однопалатный Курултай вместо Сената и Мажилиса.</li>
+      <li>Пунктир — органы вне трёх ветвей. Подробно о них рассказывает группа по теме 2, мы не повторяем.</li>
+    </ul>
+    <p class="tr">Переход: «Как ветви сдерживают друг друга — на одной схеме».</p>
+  </aside>
 </section>
 
 <section class="slide" id="q4-checks" data-speaker="2" data-part="Вопрос 4" data-title="Сдержки и противовесы">
   <div class="inner">
-    <h2 class="h-m rv">Как ветви сдерживают друг друга</h2>
-    <div class="checks">
-      <div class="check rv"><span class="who"><svg class="ic"><use href="#i-landmark"/></svg>Курултай</span><span>даёт согласие на назначение премьер-министра (ст. 56)</span></div>
-      <div class="check rv"><span class="who"><svg class="ic"><use href="#i-landmark"/></svg>Курултай</span><span>может выразить <span class="term" tabindex="0">вотум недоверия<span class="tip" role="tooltip">Решение парламента о том, что он не доверяет Правительству. После этого Правительство может уйти в отставку.</span></span> Правительству (ст. 56)</span></div>
-      <div class="check rv"><span class="who"><svg class="ic"><use href="#i-landmark"/></svg>Курултай</span><span>избирает судей Верховного суда по представлению Президента</span></div>
-      <div class="check rv"><span class="who p"><svg class="ic"><use href="#i-flag"/></svg>Президент</span><span>назначает вице-президента только с согласия Курултая</span></div>
-      <div class="check rv"><span class="who c"><svg class="ic"><use href="#i-const"/></svg>Конст. суд</span><span>может признать закон не соответствующим Конституции</span></div>
-      <div class="check rv"><span class="who g"><svg class="ic"><use href="#i-users"/></svg>Граждане</span><span>могут сами обратиться в Конституционный суд (ст. 73)</span></div>
+    <h2 class="h-m rv">Сдержки и противовесы: каждая ветвь проверяет другую</h2>
+    <div class="cycle rv" id="cycle">
+      <svg class="cyc-lines" viewBox="0 0 1000 560" aria-hidden="true">
+        <defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker></defs>
+        <circle class="orbitline" cx="500" cy="280" r="215"/>
+        <path class="arc a1" d="M574 78 A215 215 0 0 1 702 354" marker-end="url(#arw)"/>
+        <path class="arc a2" d="M298 354 A215 215 0 0 1 427 78" marker-end="url(#arw)"/>
+        <path class="arc a3" d="M468 292 L352 362" marker-end="url(#arw)"/>
+        <path class="arc a4" d="M500 108 L500 218" marker-end="url(#arw)"/>
+        <path class="arc a5" d="M165 470 Q215 455 268 418" marker-end="url(#arw)"/>
+      </svg>
+      <div class="cn n-kur"><svg class="ic"><use href="#i-landmark"/></svg><b>Курултай</b></div>
+      <div class="cn n-gov"><svg class="ic"><use href="#i-briefcase"/></svg><b>Правительство</b></div>
+      <div class="cn n-court"><svg class="ic"><use href="#i-scales"/></svg><b>Суды и Конст. суд</b></div>
+      <div class="cn n-pres"><svg class="ic"><use href="#i-flag"/></svg><b>Президент</b></div>
+      <div class="cn n-cit"><svg class="ic"><use href="#i-users"/></svg><b>Граждане</b></div>
+      <p class="cl l1"><span class="mwho">Курултай → Правительство: </span>вотум недоверия Правительству <i>ст. 56</i></p>
+      <p class="cl l2"><span class="mwho">Конституционный суд → Курултай: </span>Конституционный суд проверяет законы</p>
+      <p class="cl l3"><span class="mwho">Президент и Курултай → Верховный суд: </span>предлагает судей Верховного суда, Курултай избирает <i>ст. 56</i></p>
+      <p class="cl l4"><span class="mwho">Курултай → Президент: </span>согласие на назначение премьера <i>ст. 56</i></p>
+      <p class="cl l5"><span class="mwho">Граждане → Конституционный суд: </span>обращение в Конституционный суд <i>ст. 73</i></p>
     </div>
-    <p class="src rv">Конституция РК 2026 года: <a href="https://prg.kz/m/amp/document/35502996/">текст на prg.kz</a></p>
+    <p class="src rv">Конституция РК 2026 года, ст. 56, 73: <a href="https://www.gov.kz/memleket/entities/ksrk/press/news/details/1159830">gov.kz</a></p>
   </div>
-  <aside class="notes">Это и есть система сдержек и противовесов: каждое важное решение требует участия другой ветви.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Идти по стрелкам: Курултай может выразить вотум недоверия Правительству, а премьера назначают только с его согласия.</li>
+      <li>Конституционный суд проверяет законы, которые принял Курултай. Судей Верховного суда предлагает Президент, избирает Курултай.</li>
+      <li>Граждане тоже часть системы: могут сами обратиться в Конституционный суд.</li>
+    </ul>
+    <p class="tr">Переход: «Работает ли это на практике? Самый известный пример».</p>
+  </aside>
 </section>
 
-<section class="slide" id="q4-time" data-speaker="2" data-part="Вопрос 4" data-title="Как менялась система">
-  <div class="inner">
-    <div class="grid2 time-grid">
-      <div>
-        <h2 class="h-l rv">Как менялась система в Казахстане</h2>
-        <p class="lead rv">За 30 лет страна прошла путь от двухпалатного Парламента к однопалатному Курултаю.</p>
-      </div>
-      <ol class="vtime">
-        <li class="rv"><span class="y">1995</span><p>Конституция. Двухпалатный Парламент: Сенат и Мажилис.</p></li>
-        <li class="rv"><span class="y">2022</span><p>Референдум: 77,18% «за» при явке 68,06%. Президент на один семилетний срок, восстановлен Конституционный суд.</p></li>
-        <li class="rv"><span class="y">15 марта 2026</span><p>Новая Конституция: 87,15% «за», явка 73,12%. С 1 июля Сенат и Мажилис прекратили работу.</p></li>
-        <li class="rv"><span class="y">23 августа 2026</span><p>Первые выборы в однопалатный Курултай.</p></li>
-        <li class="rv"><span class="y">31 августа 2026</span><p>Курултай согласовал вице-президента Ерлана Карина и премьер-министра Олжаса Бектенова.</p></li>
-      </ol>
-    </div>
-    <p class="src rv">Источники: <a href="https://tengrinews.kz/kazakhstan_news/obyyavlenyi-itogi-referenduma-v-kazahstane-470419/">итоги референдума 2022</a>, <a href="https://www.zakon.kz/politika/6529948-kurultay-soglasoval-kandidatury-vitseprezidenta-i-premerministra-kazakhstana.html">Zakon.kz</a></p>
-  </div>
-  <aside class="notes">Многие учебники ещё описывают Сенат и Мажилис. Мы показываем актуальную систему 2026 года.</aside>
-</section>
-
-<section class="slide" id="q4-watergate" data-speaker="2" data-part="Вопрос 4" data-title="Почему это важно">
+<section class="slide" id="q4-watergate" data-speaker="2" data-part="Вопрос 4" data-title="Уотергейт">
   <div class="inner">
     <div class="duo">
       <div>
         <p class="kicker rv"><svg class="ic"><use href="#i-flag"/></svg>США, 1972–1974</p>
         <h2 class="h-m rv">Суд и парламент остановили даже президента</h2>
         <ol class="chain">
-          <li class="rv">1972 год: люди из штаба Никсона попались при попытке установить прослушку в штабе Демократической партии.</li>
-          <li class="rv">Верховный суд единогласно обязал президента передать аудиозаписи из Белого дома.</li>
-          <li class="rv">Конгресс начал процедуру <span class="term" tabindex="0">импичмента<span class="tip" role="tooltip">Отстранение президента от должности парламентом.</span></span>.</li>
-          <li class="ok rv">9 августа 1974 года Никсон ушёл в отставку.</li>
+          <li class="rv">17 июня 1972: взлом в штабе Демократической партии в комплексе «Уотергейт».</li>
+          <li class="rv">24 июля 1974: Верховный суд единогласно обязал Никсона отдать записи.</li>
+          <li class="rv">Конец июля: комитет Конгресса одобрил статьи <span class="term" tabindex="0">импичмента<span class="tip" role="tooltip">Отстранение президента от должности парламентом.</span></span>.</li>
+          <li class="ok rv">9 августа 1974: Никсон ушёл в отставку.</li>
         </ol>
       </div>
-      <div class="art rv">
-        <div class="main"><svg class="ic"><use href="#i-gavel"/></svg></div>
-        <div class="tag t1"><svg class="ic"><use href="#i-scales"/></svg>суд</div>
-        <div class="tag t3"><svg class="ic"><use href="#i-landmark"/></svg>Конгресс</div>
-        <div class="tag t2"><svg class="ic"><use href="#i-news"/></svg>пресса</div>
+      <div class="photo-stack rv">
+        <figure class="pic"><img src="assets/img/photo/watergate.webp" alt="Комплекс «Уотергейт» в Вашингтоне" loading="lazy"><figcaption>«Уотергейт». Фото: Farragutful, CC BY-SA 3.0</figcaption></figure>
+        <figure class="pic"><img src="assets/img/photo/court.webp" alt="Здание Верховного суда США" loading="lazy"><figcaption>Верховный суд США. Фото: Packer1028, CC0</figcaption></figure>
       </div>
     </div>
+    <p class="src rv">Источники: <a href="https://constitutioncenter.org/blog/anniversary-of-united-states-v-nixon">National Constitution Center</a>, <a href="https://prologue.blogs.archives.gov/?p=37413">National Archives (США)</a></p>
   </div>
-  <aside class="notes">Уотергейт — классический пример сдержек и противовесов. Вывод вопроса 4: ошибку или злоупотребление одной ветви исправляет другая.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Классический пример сдержек: суд и Конгресс сработали против главы исполнительной власти.</li>
+      <li>Решение суда было единогласным, 8 голосов из 8.</li>
+      <li>Вывод вопроса 4: злоупотребление одной ветви исправляет другая.</li>
+    </ul>
+    <p class="tr">Переход: «Передаю слово Алине: какую власть дают информация и алгоритмы».</p>
+  </aside>
 </section>
 
-<!-- ===================== ВОПРОС 5 ===================== -->
-
-<section class="slide dark opener" id="q5" data-speaker="3" data-part="Вопрос 5" data-title="Вопрос 5: информационная власть">
-  <svg class="net" data-net="e" aria-hidden="true"></svg>
-  <div class="inner">
-    <div class="op-grid">
-      <div>
-        <div class="big-n">05</div>
-        <h2 class="rv">Информационная власть и новые технологии</h2>
-        <p class="q rv">СМИ, соцсети, блогеры, алгоритмы и искусственный интеллект как новые ресурсы власти.</p>
-      </div>
-      <div class="op-art rv"><div class="disc"><svg class="ic"><use href="#i-phone"/></svg></div><div class="mini m1"><svg class="ic"><use href="#i-chip"/></svg></div><div class="mini m2"><svg class="ic"><use href="#i-megaphone"/></svg></div><div class="mini m3"><svg class="ic"><use href="#i-play"/></svg></div></div>
-    </div>
-  </div>
-</section>
+<!-- ===================== СПИКЕР 3: ВОПРОС 5 ===================== -->
 
 <section class="slide" id="q5-agenda" data-speaker="3" data-part="Вопрос 5" data-title="Как формируется повестка">
   <div class="inner">
-    <p class="kicker rv"><svg class="ic"><use href="#i-book"/></svg>Маккомбс и Шоу, 1972</p>
-    <p class="quote rv">СМИ не говорят людям, что думать. Но они говорят, <mark>о чём думать</mark>.</p>
-    <p class="muted rv">Поэтому прессу называют «четвёртой властью». Сегодня к ней добавились блогеры, платформы и <span class="term" tabindex="0">алгоритмы<span class="tip" role="tooltip">Программы соцсетей, которые решают, какие посты показать человеку первыми.</span></span>.</p>
+    <p class="qline rv"><b>05</b>Информационная власть и новые технологии</p>
+    <p class="quote rv">Пресса не всегда говорит людям, что думать. Но она говорит, <mark>о чём думать</mark>.</p>
+    <p class="cite rv">Бернард Коэн, 1963. Проверили Маккомбс и Шоу, 1972</p>
     <div class="agenda">
-      <div class="rv"><svg class="ic"><use href="#i-globe"/></svg><b>Событие</b><span>в мире тысячи событий</span></div>
-      <div class="rv"><svg class="ic"><use href="#i-search"/></svg><b>Отбор</b><span>редакция или алгоритм выбирает несколько</span></div>
-      <div class="rv"><svg class="ic"><use href="#i-brush"/></svg><b>Подача</b><span>заголовок и акценты задают отношение</span></div>
-      <div class="rv"><svg class="ic"><use href="#i-share"/></svg><b>Распространение</b><span>репосты, рекомендации, тренды</span></div>
-      <div class="rv"><svg class="ic"><use href="#i-chat"/></svg><b>Мнение</b><span>люди обсуждают то, что им показали</span></div>
+      <div class="rv"><svg class="ic"><use href="#i-globe"/></svg><b>Событие</b><span>тысячи событий</span></div>
+      <div class="rv"><svg class="ic"><use href="#i-search"/></svg><b>Отбор</b><span>редакция или алгоритм</span></div>
+      <div class="rv"><svg class="ic"><use href="#i-brush"/></svg><b>Подача</b><span>заголовок и акценты</span></div>
+      <div class="rv"><svg class="ic"><use href="#i-share"/></svg><b>Распространение</b><span>репосты и тренды</span></div>
+      <div class="rv"><svg class="ic"><use href="#i-chat"/></svg><b>Мнение</b><span>обсуждают показанное</span></div>
     </div>
   </div>
-  <aside class="notes">Так информация становится инструментом политики: одну тему поднимают, другую прячут. Крайняя форма — фейки и дезинформация.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Мысль Коэна пересказать своими словами. Маккомбс и Шоу в 1972 году проверили её на выборах.</li>
+      <li>Поэтому прессу называют «четвёртой властью». Сегодня к ней добавились блогеры и алгоритмы.</li>
+      <li>Одну тему поднимают, другую прячут — так информация становится ресурсом власти.</li>
+    </ul>
+    <p class="tr">Переход: «Как это делает алгоритм — проверим прямо сейчас».</p>
+  </aside>
 </section>
 
 <section class="slide" id="q5-feed" data-speaker="3" data-part="Вопрос 5" data-title="Опыт: алгоритм ленты">
   <div class="inner">
     <h2 class="h-m rv">Опыт: как алгоритм строит вашу ленту</h2>
-    <p class="muted rv">Лайкайте посты одной темы и обновите ленту 3–4 раза.</p>
+    <p class="muted rv">Лайкайте одну тему и обновите ленту 3–4 раза.</p>
     <div class="feed-wrap">
       <div class="rv">
         <div class="phone"><ul class="feed" id="feed"></ul></div>
@@ -659,70 +692,133 @@
       </div>
     </div>
   </div>
-  <aside class="notes">Попросить зал выбрать одну тему, лайкать только её и обновлять. Через 3–4 раза лента почти целиком из одной темы — это «пузырь фильтров».</aside>
+  <aside class="notes">
+    <ul>
+      <li>Попросить зал выбрать одну тему и лайкать только её.</li>
+      <li>Через 3–4 обновления лента почти целиком из одной темы — это «пузырь фильтров» (Эли Паризер, 2011).</li>
+    </ul>
+    <p class="tr">Переход: «Это не игра — вот реальные случаи».</p>
+  </aside>
 </section>
 
 <section class="slide" id="q5-cases" data-speaker="3" data-part="Вопрос 5" data-title="Реальные случаи">
   <div class="inner">
-    <h2 class="h-m rv">Цифровая власть в реальных событиях</h2>
-    <div class="grid4 cases">
-      <div class="card rv"><div class="badge state"><svg class="ic"><use href="#i-chat"/></svg></div><div class="where">Египет, 2011</div><h3>Соцсети и «арабская весна»</h3><div class="num grad"><span data-count="18">18</span> дней</div><p>Протесты собирали через Facebook и Twitter. После 18 дней протестов, 11 февраля, ушёл в отставку Хосни Мубарак, правивший 30 лет.</p></div>
-      <div class="card rv"><div class="badge violet"><svg class="ic"><use href="#i-database"/></svg></div><div class="where">США и Великобритания, 2018</div><h3>Cambridge Analytica</h3><div class="num grad"><span data-count="87">87</span> млн</div><p>Данные до 87 млн пользователей Facebook могли попасть к компании, работавшей на избирательные кампании.</p></div>
-      <div class="card rv"><div class="badge red"><svg class="ic"><use href="#i-wave"/></svg></div><div class="where">Словакия, 2023</div><h3><span class="term" tabindex="0">Дипфейк<span class="tip" role="tooltip">Поддельное видео или аудио, созданное нейросетью.</span></span> перед выборами</h3><div class="num grad"><span data-count="2">2</span> дня</div><p>За два дня до выборов разошлась поддельная аудиозапись, где голос лидера оппозиции якобы обсуждает подтасовку. Её услышали более 100 тысяч человек.</p></div>
-      <div class="card rv"><div class="badge digital"><svg class="ic"><use href="#i-play"/></svg></div><div class="where">Румыния, 2024</div><h3>Выборы, отменённые из-за TikTok</h3><div class="num grad"><span data-count="22.95" data-dec="2">22,95</span>%</div><p>Малоизвестный кандидат с кампанией в TikTok выиграл первый тур. Конституционный суд аннулировал итоги из-за скрытого продвижения.</p></div>
+    <div class="headrow">
+      <div>
+        <h2 class="h-m rv">Цифровая власть в реальных событиях</h2>
+        <p class="lead rv">Нажмите на карточку.</p>
+      </div>
     </div>
-    <p class="src rv">Источники: <a href="https://fortune.com/2018/04/04/cambridge-analytica-facebook-scandal-2">Fortune</a>, <a href="https://cedmohub.eu/how-ai-generated-content-influenced-parliamentary-elections-in-slovakia-the-slovak-police-will-investigate-the-recording-for-a-third-time">CEDMO</a>, <a href="https://news.liga.net/all/news/v-rumynii-otmenili-rezultaty-vyborov-prezidenta-iz-za-vmeshatelstva-rossii-i-kiberataki">LIGA.net</a></p>
+    <div class="grid4 cases" data-tiles data-detail="casesDetail">
+      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge state"><svg class="ic"><use href="#i-megaphone"/></svg></div><span class="where">Казахстан, 2024</span><h3>Реклама у блогеров</h3><span class="num grad">2 марта</span><span class="more">Подробнее</span><span class="ex">С этой даты блогеры обязаны помечать платную рекламу.<span class="whyl">Почему важно: зритель видит, где мнение, а где оплата.</span></span></button>
+      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge violet"><svg class="ic"><use href="#i-database"/></svg></div><span class="where">США и Великобритания, 2018</span><h3>Cambridge Analytica</h3><span class="num grad"><span data-count="87">87</span> млн</span><span class="more">Подробнее</span><span class="ex">Данные до 87 млн пользователей Facebook могли попасть к компании, работавшей на выборах.<span class="whyl">Почему важно: личные данные стали политическим ресурсом.</span></span></button>
+      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge red"><svg class="ic"><use href="#i-wave"/></svg></div><span class="where">Словакия, 2023</span><h3><span class="term" tabindex="0">Дипфейк<span class="tip" role="tooltip">Поддельное видео или аудио, созданное нейросетью.</span></span> перед выборами</h3><span class="num grad"><span data-count="2">2</span> дня</span><span class="more">Подробнее</span><span class="ex">За два дня до выборов разошлась поддельная аудиозапись с голосом лидера оппозиции.<span class="whyl">Почему важно: опровергнуть фейк до голосования почти невозможно.</span></span></button>
+      <button class="card tile rv" type="button" aria-expanded="false"><div class="badge digital"><svg class="ic"><use href="#i-play"/></svg></div><span class="where">Румыния, 2024</span><h3>Выборы и TikTok</h3><span class="num grad"><span data-count="22.94" data-dec="2">22,94</span>%</span><span class="more">Подробнее</span><span class="ex">Малоизвестный кандидат с кампанией в TikTok выиграл первый тур. Конституционный суд отменил итоги.<span class="whyl">Почему важно: государству пришлось защищать выборы через суд.</span></span></button>
+    </div>
+    <div class="tile-detail rv" id="casesDetail" aria-live="polite"><p class="muted">Выберите случай — здесь появятся подробности и почему это важно.</p></div>
+    <p class="src rv">Источники: <a href="https://tengrinews.kz/kazakhstan_news/kazahstane-vstupayut-silu-novyie-pravila-kasayuschiesya-527282/">Tengrinews</a>, <a href="https://www.pbs.org/newshour/nation/facebook-says-as-many-as-87-million-people-may-have-had-their-data-accessed">AP</a>, <a href="https://misinforeview.hks.harvard.edu/article/beyond-the-deepfake-hype-ai-democracy-and-the-slovak-case/">Harvard Kennedy School</a>, <a href="https://agerpres.ro/2024/11/26/prezidentiale2024-bec---rezultate-finale-dupa-centralizarea-proceselor-verbale-de-la-toate-sectiile---1393580">Agerpres (итоги BEC)</a></p>
   </div>
-  <aside class="notes">Четыре случая, четыре ресурса: соцсети, данные, ИИ, алгоритм платформы. Румыния — самый яркий: государству пришлось защищать выборы через суд.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Четыре случая — четыре инструмента: блогеры, данные, ИИ, алгоритм платформы.</li>
+      <li>Казахстан: правила маркировки рекламы по закону «Об онлайн-платформах и онлайн-рекламе» (2023).</li>
+      <li>Румыния: 22,94% — официальный итог первого тура.</li>
+    </ul>
+    <p class="tr">Переход: «Как отличить подделку — короткое видео».</p>
+  </aside>
+</section>
+
+<section class="slide" id="q5-video" data-speaker="3" data-part="Вопрос 5" data-title="Видео: как распознать подделку">
+  <div class="inner">
+    <h2 class="h-m rv">Как распознать подделку</h2>
+    <div class="video-wrap">
+      <div class="video-box rv" id="videoBox"></div>
+      <div class="video-tips rv">
+        <h3>Три проверки перед репостом</h3>
+        <ol>
+          <li>Это официальный источник?</li>
+          <li>Пишут ли об этом другие СМИ?</li>
+          <li>Настоящие ли профили у людей в ролике?</li>
+        </ol>
+      </div>
+    </div>
+    <p class="src rv">Советы: <a href="https://commission.europa.eu/topics/strategic-communication-and-tackling-disinformation/protect-yourself-disinformation_en">Европейская комиссия</a></p>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Если видео не открылось, разобрать три проверки справа.</li>
+      <li>Связать с законом об ИИ: маркировка помогает, но проверять нужно самим.</li>
+    </ul>
+    <p class="tr">Переход: «А что делает государство в Казахстане».</p>
+  </aside>
 </section>
 
 <section class="slide" id="q5-kz" data-speaker="3" data-part="Вопрос 5" data-title="Казахстан и цифровая среда">
   <div class="inner">
     <h2 class="h-m rv">Казахстан: государство в цифровой среде</h2>
     <div class="grid2 kz">
-      <div class="card rv"><div class="badge"><svg class="ic"><use href="#i-chip"/></svg></div><div><span class="when">17 ноября 2025</span><h3>Закон «Об искусственном интеллекте»</h3><p>Ответственность за применение ИИ и обязательная маркировка того, что создано с помощью ИИ.</p></div></div>
-      <div class="card rv"><div class="badge state"><svg class="ic"><use href="#i-const"/></svg></div><div><span class="when">1 июля 2026</span><h3>Цифровые права в Конституции</h3><p>Закреплены защита персональных данных, цифровая безопасность и тайна цифровой переписки.</p></div></div>
-      <div class="card rv"><div class="badge violet"><svg class="ic"><use href="#i-rocket"/></svg></div><div><span class="when">9 июня 2026</span><h3>Стратегия Digital Qazaqstan до 2029 года</h3><p>Указ № 1311. К 2029 году время оказания госуслуг сократится не менее чем вдвое, а навыками ИИ должны владеть не менее 80% выпускников.</p></div></div>
-      <div class="card rv"><div class="badge people"><svg class="ic"><use href="#i-laptop"/></svg></div><div><span class="when">2026</span><h3>Онлайн-участие граждан</h3><p>Через e-Otinish поступило около 10 тысяч предложений к проекту Конституции. Перед референдумом прошёл онлайн-марафон примерно со 100 спикерами.</p></div></div>
+      <div class="card rv"><div class="badge"><svg class="ic"><use href="#i-chip"/></svg></div><div><span class="when">с 18 января 2026</span><h3>Закон «Об искусственном интеллекте»</h3><p>Людей предупреждают об ИИ, созданный ИИ контент маркируют.</p></div></div>
+      <div class="card rv"><div class="badge state"><svg class="ic"><use href="#i-const"/></svg></div><div><span class="when">с 1 июля 2026</span><h3>Конституция, статья 21</h3><p>Защита персональных данных и тайна цифровой переписки.</p></div></div>
+      <div class="card rv"><div class="badge violet"><svg class="ic"><use href="#i-rocket"/></svg></div><div><span class="when">9 июня 2026</span><h3>Digital Qazaqstan до 2029</h3><p>Госуслуги вдвое быстрее, навыки ИИ у 80% выпускников.</p></div></div>
+      <div class="card rv"><div class="badge people"><svg class="ic"><use href="#i-laptop"/></svg></div><div><span class="when">2026</span><h3>eGov и e-Otinish</h3><p>Около 10 тысяч предложений к проекту Конституции.</p></div></div>
     </div>
-    <p class="src rv">Источники: <a href="https://www.zakon.kz/sobytiia/6498039-tokaev-podpisal-zakon-ob-iskusstvennom-intellekte.html">Zakon.kz</a>, <a href="https://www.zakon.kz/pravo/6520914-tokaev-utverdil-obshchenatsionalnuyu-strategiyu-masshtabnoy-tsifrovizatsii-i-vnedreniya-ii.html">Zakon.kz (Digital Qazaqstan)</a>, <a href="https://www.gov.kz/memleket/entities/ile-kazcik/press/news/details/1280373?lang=ru">gov.kz</a>, <a href="https://bes.media/news/v-kazahstane-vstupila-v-silu-novaya-konstitutsiya/">BES.media</a>, <a href="https://kapital.kz/gosudarstvo/149885/novaya-konstituciya-kazahstana-vstupila-v-silu.html">Kapital.kz</a></p>
+    <p class="src rv">Источники: <a href="https://uchet.kz/news/obyazatelnaya-markirovka-iikontenta-kakie-shtrafy/">Uchet.kz</a>, <a href="https://www.gov.kz/memleket/entities/ksrk/press/news/details/1159830">Конституция РК</a>, <a href="https://www.zakon.kz/pravo/6520914-tokaev-utverdil-obshchenatsionalnuyu-strategiyu-masshtabnoy-tsifrovizatsii-i-vnedreniya-ii.html">Zakon.kz</a>, <a href="https://kapital.kz/gosudarstvo/144941/opublikovan-tekst-proekta-novoj-konstitucii-kazahstana.html">Kapital.kz</a></p>
   </div>
-  <aside class="notes">Государство не только пользуется цифровой средой, но и устанавливает для неё правила. Закон об ИИ — ответ на дипфейки.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Закон от 17 ноября 2025 года, статья 21: синтетический контент — только с машиночитаемой меткой и видимым предупреждением.</li>
+      <li>Государство не только пользуется цифровой средой, но и задаёт ей правила.</li>
+      <li>Граждане тоже участвуют онлайн: предложения к Конституции.</li>
+    </ul>
+    <p class="tr">Переход: «Что это меняет для государства, общества и каждого из нас».</p>
+  </aside>
 </section>
 
 <section class="slide" id="q5-rel" data-speaker="3" data-part="Вопрос 5" data-title="Государство, общество, человек">
   <div class="inner">
     <h2 class="h-m rv">Как технологии меняют отношения</h2>
     <div class="grid3 triad">
-      <div class="card rv"><h3><span class="badge state"><svg class="ic"><use href="#i-landmark"/></svg></span>Государство</h3><p class="plus">Услуги онлайн, быстрая обратная связь, решения на основе данных</p><p class="minus">Больше возможностей для контроля и слежки</p></div>
-      <div class="card rv"><h3><span class="badge people"><svg class="ic"><use href="#i-users"/></svg></span>Общество</h3><p class="plus">Быстро объединяется вокруг проблемы, собирает подписи</p><p class="minus">Поляризация и «пузыри», где слышат только своих</p></div>
-      <div class="card rv"><h3><span class="badge digital"><svg class="ic"><use href="#i-user"/></svg></span>Человек</h3><p class="plus">Один блогер может донести мнение до миллионов</p><p class="minus">Становится целью таргетинга и манипуляций</p></div>
+      <div class="card rv"><h3><span class="badge state"><svg class="ic"><use href="#i-landmark"/></svg></span>Государство</h3><p class="plus">Услуги онлайн</p><p class="minus">Больше контроля</p></div>
+      <div class="card rv"><h3><span class="badge people"><svg class="ic"><use href="#i-users"/></svg></span>Общество</h3><p class="plus">Быстро объединяется</p><p class="minus">Пузыри и споры</p></div>
+      <div class="card rv"><h3><span class="badge digital"><svg class="ic"><use href="#i-user"/></svg></span>Человек</h3><p class="plus">Голос до миллионов</p><p class="minus">Цель манипуляций</p></div>
     </div>
-    <h3 class="rv" style="font-size:1.15rem;margin-top:1.5rem">Почему это важно IT-специалисту</h3>
+    <h3 class="rv" style="font-size:1.15rem;margin-top:1.4rem">Почему это важно IT-специалисту</h3>
     <div class="roles">
-      <div class="rv"><svg class="ic"><use href="#i-code"/></svg><div><b>Разработчик</b>персональные данные и доступность сервисов</div></div>
-      <div class="rv"><svg class="ic"><use href="#i-chip"/></svg><div><b>Специалист по ИИ</b>прозрачность алгоритмов и их ошибки</div></div>
-      <div class="rv"><svg class="ic"><use href="#i-lock"/></svg><div><b>Безопасность</b>защита от утечек и сбоев</div></div>
-      <div class="rv"><svg class="ic"><use href="#i-chart"/></svg><div><b>Аналитик</b>интересы общества и закон в требованиях к системе</div></div>
+      <div class="rv"><svg class="ic"><use href="#i-code"/></svg><div><b>Разработчик</b>персональные данные</div></div>
+      <div class="rv"><svg class="ic"><use href="#i-chip"/></svg><div><b>Специалист по ИИ</b>прозрачность и маркировка</div></div>
+      <div class="rv"><svg class="ic"><use href="#i-lock"/></svg><div><b>Безопасность</b>защита от утечек</div></div>
+      <div class="rv"><svg class="ic"><use href="#i-chart"/></svg><div><b>Аналитик</b>закон в требованиях</div></div>
     </div>
   </div>
-  <aside class="notes">Мы будущие IT-специалисты: код, который мы пишем, тоже влияет на отношения власти и граждан.</aside>
+  <aside class="notes">
+    <ul>
+      <li>У каждой стороны есть плюс и минус.</li>
+      <li>Мы будущие IT-специалисты: наш код тоже влияет на отношения власти и граждан.</li>
+    </ul>
+    <p class="tr">Переход: «Подведём общий итог».</p>
+  </aside>
 </section>
 
 <section class="slide dark" id="outro" data-speaker="3" data-part="Вывод" data-title="Общий вывод">
   <svg class="net soft" data-net="f" aria-hidden="true"></svg>
   <div class="inner">
     <h2 class="h-l rv">Общий вывод</h2>
-    <p class="quote rv" style="font-size:1.85rem">Власть остаётся способностью принимать обязательные решения. Но сегодня на граждан влияют <mark>и институты, и алгоритмы</mark>.</p>
+    <p class="quote rv" style="font-size:1.85rem">Сегодня на граждан влияют <mark>и институты, и алгоритмы</mark>.</p>
     <div class="conclusion">
-      <div class="rv"><div class="badge"><svg class="ic"><use href="#i-bolt"/></svg></div><p>Политическая власть касается всех и опирается на государство.</p></div>
-      <div class="rv"><div class="badge"><svg class="ic"><use href="#i-layers"/></svg></div><p>Она действует через ресурсы и механизмы: от убеждения до принуждения.</p></div>
-      <div class="rv"><div class="badge"><svg class="ic"><use href="#i-heart"/></svg></div><p>Устойчива власть, которая и легальна, и легитимна.</p></div>
-      <div class="rv"><div class="badge"><svg class="ic"><use href="#i-scales"/></svg></div><p>Разделение властей защищает от злоупотреблений.</p></div>
-      <div class="rv"><div class="badge"><svg class="ic"><use href="#i-phone"/></svg></div><p>Информация стала ресурсом власти, и её нужно регулировать.</p></div>
+      <div class="rv"><div class="badge"><svg class="ic"><use href="#i-bolt"/></svg></div><p>Политическая власть касается всех.</p></div>
+      <div class="rv"><div class="badge"><svg class="ic"><use href="#i-layers"/></svg></div><p>Действует через ресурсы и механизмы.</p></div>
+      <div class="rv"><div class="badge"><svg class="ic"><use href="#i-heart"/></svg></div><p>Устойчива, если легальна и легитимна.</p></div>
+      <div class="rv"><div class="badge"><svg class="ic"><use href="#i-scales"/></svg></div><p>Разделение защищает от злоупотреблений.</p></div>
+      <div class="rv"><div class="badge"><svg class="ic"><use href="#i-phone"/></svg></div><p>Информацию тоже нужно регулировать.</p></div>
     </div>
   </div>
-  <aside class="notes">По одной фразе на каждый вопрос. Затем передать слово для интерактива.</aside>
+  <aside class="notes">
+    <ul>
+      <li>По одной фразе на каждый из пяти вопросов.</li>
+      <li>Главная мысль проекта: институты и алгоритмы вместе.</li>
+    </ul>
+    <p class="tr">Переход: «Теперь ваша очередь».</p>
+  </aside>
 </section>
 
 <!-- ===================== ИНТЕРАКТИВ ===================== -->
@@ -734,87 +830,94 @@
       <div>
         <div class="big-n">?!</div>
         <h2 class="rv">Ваша очередь</h2>
-        <p class="q rv">Голосование, дискуссия, разбор кейса и викторина.</p>
+        <p class="q rv">Опрос, кейс с дискуссией и три вопроса викторины.</p>
+        <button class="btn ghost small rv" type="button" data-goto="res">Резервные задания</button>
       </div>
       <div class="op-art rv"><div class="disc"><svg class="ic"><use href="#i-users"/></svg></div><div class="mini m1"><svg class="ic"><use href="#i-ballot"/></svg></div><div class="mini m2"><svg class="ic"><use href="#i-chat"/></svg></div><div class="mini m3"><svg class="ic"><use href="#i-award"/></svg></div></div>
     </div>
   </div>
+  <aside class="notes">
+    <ul>
+      <li>Интерактив ведём втроём: Рамина — опрос, Ануар — кейс, Алина — викторина.</li>
+      <li>Если время останется, кнопка «Резервные задания».</li>
+    </ul>
+    <p class="tr">Переход: «Первый вопрос к залу».</p>
+  </aside>
 </section>
 
 <section class="slide" id="vote" data-speaker="0" data-part="Интерактив" data-title="Голосование">
   <div class="inner">
     <div class="headrow">
       <div>
-        <h2 class="h-m rv">Голосование поднятием рук</h2>
-        <p class="muted rv" style="margin:0">Это социологический метод из курса: быстрый опрос аудитории.</p>
+        <h2 class="h-m rv">Опрос: поднимите руку</h2>
+        <p class="muted rv" style="margin:0">Метод быстрого опроса из курса социологии.</p>
       </div>
       <div class="tabs rv" id="pollTabs" role="tablist"></div>
     </div>
-    <div class="rv" id="poll"></div>
+    <div class="poll-grid">
+      <div class="rv" id="poll"></div>
+      <div class="poll-link rv" id="pollLink" hidden></div>
+    </div>
     <button class="btn small rv" type="button" id="pollReset">Обнулить вопрос</button>
   </div>
-  <aside class="notes">Прочитать вопрос, попросить поднять руки за каждый вариант и отметить количество кнопками.</aside>
+  <aside class="notes">
+    <ul>
+      <li>Прочитать вопрос, попросить поднять руки за каждый вариант.</li>
+      <li>Отметить количество кнопками «+». На всё — одна минута.</li>
+    </ul>
+    <p class="tr">Переход: «Теперь кейс и короткий спор».</p>
+  </aside>
 </section>
 
-<section class="slide" id="discuss" data-speaker="0" data-part="Интерактив" data-title="Мини-дискуссия">
+<section class="slide" id="case" data-speaker="0" data-part="Интерактив" data-title="Кейс и дискуссия">
   <div class="inner">
-    <h2 class="h-m rv">Мини-дискуссия: 2 минуты на вопрос</h2>
-    <div class="discuss-grid">
-      <ul class="discuss rv" id="discussList"></ul>
-      <div class="clock-box rv">
+    <p class="kicker rv"><svg class="ic"><use href="#i-search"/></svg>Кейс: дипфейк накануне выборов</p>
+    <p class="case-text rv">За день до голосования вирусное видео: кандидат якобы обещает подкупить избирателей. Эксперты доказали подделку, но её уже посмотрели сотни тысяч.</p>
+    <div class="debate-grid">
+      <div class="debate" id="debate"></div>
+      <div class="clock-box rv" data-timer="180">
         <div class="ring-box">
-          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="ring" cx="50" cy="50" r="44"/></svg>
-          <div class="clock" id="clock" role="timer">2:00</div>
+          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44"/></svg>
+          <div class="clock" role="timer">3:00</div>
         </div>
-        <div style="display:flex;gap:0.5rem;justify-content:center">
-          <button class="btn small" type="button" id="timerStart">Старт</button>
-          <button class="btn small" type="button" id="timerReset">Сброс</button>
+        <div class="clock-btns">
+          <button class="btn small t-start" type="button">Старт</button>
+          <button class="btn small t-reset" type="button">Сброс</button>
+          <button class="btn small t-mute" type="button" aria-pressed="false" title="Звук в конце"><svg class="ic"><use href="#i-volume"/></svg></button>
         </div>
       </div>
     </div>
   </div>
-</section>
-
-<section class="slide" id="case" data-speaker="0" data-part="Интерактив" data-title="Разбор кейса">
-  <div class="inner">
-    <p class="kicker rv"><svg class="ic"><use href="#i-search"/></svg>Разбор по схеме «Где здесь политика?»</p>
-    <h2 class="h-m rv">Дипфейк накануне выборов</h2>
-    <p class="lead rv" style="font-size:1.08rem;max-width:62rem;color:var(--ink)">За день до голосования в соцсетях появляется видео, где кандидат якобы обещает подкупить избирателей. Через несколько часов эксперты доказывают, что видео создано нейросетью. Но его уже посмотрели сотни тысяч человек.</p>
-    <div class="steps4">
-      <div class="step4 rv"><div class="badge red"><svg class="ic"><use href="#i-alert"/></svg></div><div><b>1. Общественная проблема</b><div class="q">Чем это опасно для общества?</div><button class="reveal" type="button">Показать ответ</button><div class="answer" hidden>Подделка может изменить исход выборов. Люди перестают доверять любой информации и самим выборам.</div></div></div>
-      <div class="step4 rv"><div class="badge state"><svg class="ic"><use href="#i-users"/></svg></div><div><b>2. Участники и интересы</b><div class="q">Кто вовлечён и чего хочет?</div><button class="reveal" type="button">Показать ответ</button><div class="answer" hidden>Кандидат — защитить репутацию, авторы фейка — повлиять на итог, платформа — не нарушить закон, избирком — честные выборы, граждане — правду.</div></div></div>
-      <div class="step4 rv"><div class="badge violet"><svg class="ic"><use href="#i-book"/></svg></div><div><b>3. Категории политологии</b><div class="q">Какие понятия здесь работают?</div><button class="reveal" type="button">Показать ответ</button><div class="answer" hidden>Власть, легитимность выборов, информационный ресурс, манипуляция, демократия.</div></div></div>
-      <div class="step4 rv"><div class="badge people"><svg class="ic"><use href="#i-check"/></svg></div><div><b>4. Решение</b><div class="q">Что вы предложите?</div><button class="reveal" type="button">Показать ответ</button><div class="answer" hidden>Маркировка ИИ-контента (её требует закон Казахстана), быстрая реакция платформы и избиркома, проверка фактов, медиаграмотность. Похожий случай был в Словакии в 2023 году.</div></div></div>
-    </div>
-  </div>
+  <aside class="notes">
+    <ul>
+      <li>Прочитать кейс, запустить таймер на 3 минуты.</li>
+      <li>Разделить зал: левая половина — «Это власть», правая — «Только влияние».</li>
+      <li>Аргументы открывать по одному, после ответов зала. В конце связать с законом об ИИ.</li>
+    </ul>
+    <p class="tr">Переход: «Проверим, что запомнилось: три вопроса».</p>
+  </aside>
 </section>
 
 <section class="slide" id="quiz" data-speaker="0" data-part="Интерактив" data-title="Викторина">
   <div class="inner">
     <div class="quiz-wrap">
       <div>
-        <h2 class="h-m rv">Итоговая викторина</h2>
+        <h2 class="h-m rv">Викторина: три вопроса</h2>
         <div class="rv" id="quizBox"></div>
       </div>
       <div class="qr rv">
         <img src="assets/img/qr.svg" alt="QR-код со ссылкой на викторину">
-        Отсканируйте и пройдите викторину на телефоне
+        Все 10 вопросов — на телефоне
       </div>
     </div>
   </div>
-  <aside class="notes">Попросить зал отсканировать QR-код. На экране пройти вместе 3–4 вопроса.</aside>
-</section>
-
-<section class="slide dark" id="t321" data-speaker="0" data-part="Интерактив" data-title="Итог 3–2–1">
-  <svg class="net soft" data-net="h" aria-hidden="true"></svg>
-  <div class="inner">
-    <h2 class="h-l rv">Итог по методу «3–2–1»</h2>
-    <div class="t321">
-      <div class="rv"><div class="n">3</div><p>Назовите три новых понятия</p><button class="reveal" type="button">Пример ответа</button><div class="answer" hidden>Легитимность, разделение властей, пузырь фильтров.</div></div>
-      <div class="rv"><div class="n">2</div><p>Два примера влияния власти на жизнь или IT</p><button class="reveal" type="button">Пример ответа</button><div class="answer" hidden>Закон об ИИ требует маркировать контент нейросетей. Конституция 2026 года защищает персональные данные.</div></div>
-      <div class="rv"><div class="n">1</div><p>Одна форма участия молодёжи в политике</p><button class="reveal" type="button">Пример ответа</button><div class="answer" hidden>Выборы, обращения через e-Otinish, студенческое самоуправление, волонтёрские и цифровые инициативы.</div></div>
-    </div>
-  </div>
+  <aside class="notes">
+    <ul>
+      <li>На экране три вопроса, зал отвечает хором или руками.</li>
+      <li>Кто хочет больше — сканирует QR: там все 10 вопросов.</li>
+    </ul>
+    <p class="tr">Переход: «Спасибо! Готовы ответить на вопросы».</p>
+  </aside>
 </section>
 
 <section class="slide dark title-slide" id="thanks" data-speaker="0" data-part="Финал" data-title="Спасибо">
@@ -829,35 +932,234 @@
       <div class="op-art rv"><div class="disc"><svg class="ic"><use href="#i-chat"/></svg></div><div class="mini m1"><svg class="ic"><use href="#i-question"/></svg></div><div class="mini m2"><svg class="ic"><use href="#i-star"/></svg></div><div class="mini m3"><svg class="ic"><use href="#i-heart"/></svg></div></div>
     </div>
   </div>
+  <aside class="notes">
+    <ul>
+      <li>Поблагодарить. На вопросы отвечает тот, чья это часть.</li>
+      <li>Готовые ответы — в резерве после источников (клавиша O).</li>
+    </ul>
+  </aside>
 </section>
 
-<section class="slide" id="sources" data-speaker="0" data-part="Источники" data-title="Источники">
+<!-- ===================== ИСТОЧНИКИ ===================== -->
+
+<section class="slide" id="sources" data-speaker="0" data-part="Источники" data-title="Источники: законы и литература">
   <div class="inner">
-    <h2 class="h-m rv">Источники</h2>
-    <ol class="sources rv">
-      <li>Конституция Республики Казахстан (принята на референдуме 15 марта 2026 г.). — <a href="https://prg.kz/m/amp/document/35502996/">prg.kz</a></li>
-      <li>Закон РК «Об искусственном интеллекте» от 17 ноября 2025 г. — <a href="https://www.zakon.kz/sobytiia/6498039-tokaev-podpisal-zakon-ob-iskusstvennom-intellekte.html">Zakon.kz</a></li>
-      <li>Указ Президента РК от 9 июня 2026 г. № 1311 «Digital Qazaqstan» до 2029 года. — <a href="https://www.zakon.kz/pravo/6520914-tokaev-utverdil-obshchenatsionalnuyu-strategiyu-masshtabnoy-tsifrovizatsii-i-vnedreniya-ii.html">Zakon.kz</a>, <a href="https://www.gov.kz/memleket/entities/ile-kazcik/press/news/details/1280373?lang=ru">gov.kz</a></li>
-      <li>Вебер М. Политика как призвание и профессия (1919) // Избранные произведения. — М.: Прогресс, 1990.</li>
-      <li>Монтескьё Ш. О духе законов (1748). — М.: Мысль, 1999.</li>
-      <li>McCombs M., Shaw D. The Agenda-Setting Function of Mass Media // Public Opinion Quarterly. — 1972. — Vol. 36, No. 2.</li>
-      <li>Pariser E. The Filter Bubble. — New York: Penguin Press, 2011.</li>
-      <li>Материалы курса «Основы политологии». Тема 1: Политология как наука.</li>
-      <li>Конституция-2026 вступила в силу // Tengrinews.kz, 01.07.2026. — <a href="https://tengrinews.kz/article/vstupila-silu-konstitutsiya-2026-ona-menyaet-jizni-4210/">ссылка</a></li>
-      <li>В Казахстане вступила в силу новая Конституция // BES.media, 01.07.2026. — <a href="https://bes.media/news/v-kazahstane-vstupila-v-silu-novaya-konstitutsiya/">ссылка</a></li>
-      <li>Новая Конституция Казахстана вступила в силу // Kapital.kz. — <a href="https://kapital.kz/gosudarstvo/149885/novaya-konstituciya-kazahstana-vstupila-v-silu.html">ссылка</a></li>
-      <li>Как распределились мандаты партий в Курултае // Nur.kz. — <a href="https://www.nur.kz/society/2417928-kak-raspredelilis-mandaty-partiy-v-kurultae-posle-vyborov/">ссылка</a></li>
-      <li>Олжас Бектенов сохранил пост премьер-министра // Kapital.kz, 31.08.2026. — <a href="https://kapital.kz/naznacheniya/152301/olzhas-bektenov-sohranil-post-premer-ministra.html">ссылка</a></li>
-      <li>Курултай согласовал кандидатуры вице-президента и премьер-министра // Zakon.kz, 31.08.2026. — <a href="https://www.zakon.kz/politika/6529948-kurultay-soglasoval-kandidatury-vitseprezidenta-i-premerministra-kazakhstana.html">ссылка</a></li>
-      <li>Объявлены итоги референдума в Казахстане // Tengrinews.kz, 07.06.2022. — <a href="https://tengrinews.kz/kazakhstan_news/obyyavlenyi-itogi-referenduma-v-kazahstane-470419/">ссылка</a></li>
-      <li>Токаев подписал закон об искусственном интеллекте // Spot.uz, 17.11.2025. — <a href="https://www.spot.uz/ru/2025/11/17/ai-kazakhstan/">ссылка</a></li>
-      <li>Программа «Нацфонд — детям» // Bizmedia.kz, 09.08.2024. — <a href="https://bizmedia.kz/2024-08-09-kak-ispolzovat-dengi-po-programme-naczfond-detyam-poshagovaya-instrukcziya/">ссылка</a></li>
-      <li>Президент Шри-Ланки прислал имейл о своей отставке // Meduza (Reuters), 14.07.2022. — <a href="https://meduza.io/news/2022/07/14/prezident-shri-lanki-bezhavshiy-iz-strany-iz-za-protestov-prislal-imeyl-o-svoey-otstavke">ссылка</a></li>
-      <li>Facebook Says Millions More Users Were Affected by the Cambridge Analytica Scandal // Fortune, 04.04.2018. — <a href="https://fortune.com/2018/04/04/cambridge-analytica-facebook-scandal-2">ссылка</a></li>
-      <li>How AI-generated content influenced parliamentary elections in Slovakia // CEDMO. — <a href="https://cedmohub.eu/how-ai-generated-content-influenced-parliamentary-elections-in-slovakia-the-slovak-police-will-investigate-the-recording-for-a-third-time">ссылка</a></li>
-      <li>В Румынии отменили результаты первого тура выборов президента // LIGA.net, 06.12.2024. — <a href="https://news.liga.net/all/news/v-rumynii-otmenili-rezultaty-vyborov-prezidenta-iz-za-vmeshatelstva-rossii-i-kiberataki">ссылка</a></li>
-    </ol>
-    <p class="small muted rv" style="margin-top:0.8rem">Данные проверены по состоянию на ноябрь 2026 года.</p>
+    <h2 class="h-m rv">Источники: законы и литература</h2>
+    <div class="src-groups rv">
+      <div>
+        <h3>Законы и официальные документы</h3>
+        <ol class="sources">
+          <li>Конституция Республики Казахстан (принята на референдуме 15.03.2026, ст. 4, 21, 43, 56, 70–71, 73) // gov.kz. — <a href="https://www.gov.kz/memleket/entities/ksrk/press/news/details/1159830">ссылка</a></li>
+          <li>Закон РК «Об искусственном интеллекте» от 17.11.2025 № 230-VIII, ст. 21 // Uchet.kz, Zakon.kz. — <a href="https://uchet.kz/news/obyazatelnaya-markirovka-iikontenta-kakie-shtrafy/">ссылка</a>, <a href="https://www.zakon.kz/pravo/6498326-v-kazakhstane-vvodyat-nakazanie-za-dipfeyki-i-otsutstvie-markirovki-sdelano-ii.html">ссылка</a></li>
+          <li>Закон РК «О защите прав потребителей» от 04.05.2010 № 274-IV, ст. 14 // Әділет. — <a href="https://adilet.zan.kz/rus/docs/Z100000274_">ссылка</a></li>
+          <li>Указ Президента РК от 15.03.2020 № 285 «О введении чрезвычайного положения» // FAOLEX. — <a href="https://faolex.fao.org/docs/pdf/kaz195368.pdf">ссылка</a></li>
+          <li>Указ Президента РК от 09.06.2026 № 1311 «Digital Qazaqstan» // Zakon.kz. — <a href="https://www.zakon.kz/pravo/6520914-tokaev-utverdil-obshchenatsionalnuyu-strategiyu-masshtabnoy-tsifrovizatsii-i-vnedreniya-ii.html">ссылка</a></li>
+          <li>Правила маркировки онлайн-рекламы (приказ МКИ РК от 16.02.2024 № 59-НҚ) // Параграф. — <a href="https://prg.kz/m/amp/document/38584732/">ссылка</a></li>
+          <li>Программа «Национальный фонд — детям» // gov.kz. — <a href="https://www.gov.kz/situations/718/intro?lang=ru">ссылка</a></li>
+          <li>Правила субсидирования части ставки вознаграждения (постановление Правительства РК от 30.12.2025 № 1176) // primeminister.kz. — <a href="https://primeminister.kz/assets/media/rus-1-1176.pdf">ссылка</a></li>
+          <li>Statement attributable to the Spokesperson for the Secretary-General on Myanmar, 01.02.2021 // UN. — <a href="https://myanmar.un.org/en/node/109983">ссылка</a></li>
+          <li>Confirmed results of the presidential election, 14.02.2024 // Government of Finland. — <a href="https://valtioneuvosto.fi/en/-/1410853/confirmed-results-of-the-presidential-election-now-available-online">ссылка</a></li>
+        </ol>
+      </div>
+      <div>
+        <h3>Литература</h3>
+        <ol class="sources">
+          <li>Вебер М. Хозяйство и общество (1922); Политика как призвание и профессия (1919) // Избранные произведения. — М.: Прогресс, 1990.</li>
+          <li>Монтескьё Ш. О духе законов (1748), кн. XI, гл. 6. — М.: Мысль, 1999.</li>
+          <li>Cohen B. The Press and Foreign Policy. — Princeton University Press, 1963.</li>
+          <li>McCombs M., Shaw D. The Agenda-Setting Function of Mass Media // Public Opinion Quarterly. — 1972. — Vol. 36, No. 2.</li>
+          <li>Pariser E. The Filter Bubble. — New York: Penguin Press, 2011.</li>
+          <li>Материалы курса «Основы политологии». Тема 1: Политология как наука.</li>
+          <li>The Peasants Are Revolting: The Coronation Charter of Henry I // British Library Medieval Manuscripts Blog, 05.08.2015. — <a href="https://britishlibrary.typepad.co.uk/digitisedmanuscripts/2015/08/the-peasants-are-revolting-the-coronation-charter-of-henry-i.html">ссылка</a></li>
+          <li>Magna Carta // The National Archives (UK). — <a href="https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/magna-carta/">ссылка</a></li>
+          <li>de Nadal L., Jančárik P. Beyond the deepfake hype: AI, democracy, and “the Slovak case” // Harvard Kennedy School Misinformation Review. — 2024. — <a href="https://misinforeview.hks.harvard.edu/article/beyond-the-deepfake-hype-ai-democracy-and-the-slovak-case/">ссылка</a></li>
+        </ol>
+      </div>
+    </div>
+    <p class="small muted rv" style="margin-top:0.8rem">Дата обращения ко всем ссылкам: 29.12.2026.</p>
+  </div>
+</section>
+
+<section class="slide" id="sources-media" data-speaker="0" data-part="Источники" data-title="Источники: СМИ, фото и видео">
+  <div class="inner">
+    <h2 class="h-m rv">Источники: СМИ, фото и видео</h2>
+    <div class="src-groups rv">
+      <div>
+        <h3>СМИ и сайты</h3>
+        <ol class="sources">
+          <li>Новая Конституция Казахстана вступила в силу // Kapital.kz. — <a href="https://kapital.kz/gosudarstvo/149885/novaya-konstituciya-kazahstana-vstupila-v-silu.html">ссылка</a></li>
+          <li>Опубликован текст проекта новой Конституции // Kapital.kz. — <a href="https://kapital.kz/gosudarstvo/144941/opublikovan-tekst-proekta-novoj-konstitucii-kazahstana.html">ссылка</a></li>
+          <li>«Жеті жарғы» — свод законов Великой степи // Казахстанская правда. — <a href="https://kazpravda.kz/n/zhet-zhary-svod-zakonov-velikoy-stepi/">ссылка</a></li>
+          <li>Карантин начал действовать в Алматы и Нур-Султане // Nur.kz, 19.03.2020. — <a href="https://www.nur.kz/health/coronavirus/1846044-karantin-nacal-dejstvovat-v-almaty-i-nur-sultane/">ссылка</a></li>
+          <li>Фонд «Даму» начал приём заявок на субсидирование кредитов для МСБ // Tengrinews. — <a href="https://tengrinews.kz/kazakhstan_news/fond-damu-nachal-priem-zayavok-subsidirovanie-kreditov-msb-562425/">ссылка</a></li>
+          <li>Новости Акорды теперь доступны в мессенджере Aitu // Казахстанская правда. — <a href="https://kazpravda.kz/n/novosti-akordy-teper-dostupny-v-messendzhere-aitu/">ссылка</a></li>
+          <li>The Nobel Peace Prize 1993 // nobelprize.org. — <a href="https://www.nobelprize.org/prizes/peace/1993/summary/">ссылка</a></li>
+          <li>In His Own Words: Nelson Mandela’s Prison Years // Nelson Mandela Foundation. — <a href="https://artsandculture.google.com/exhibit/in-his-own-words-nelson-mandela-s-prison-years/NAKC0EVYSJpvJg">ссылка</a></li>
+          <li>Президент Шри-Ланки прислал имейл о своей отставке // Meduza (Reuters), 14.07.2022. — <a href="https://meduza.io/news/2022/07/14/prezident-shri-lanki-bezhavshiy-iz-strany-iz-za-protestov-prislal-imeyl-o-svoey-otstavke">ссылка</a></li>
+          <li>Alexander Stubb wins presidency after runoff vote // AP (PBS), 11.02.2024. — <a href="https://www.pbs.org/newshour/world/alexander-stubb-finlands-former-prime-minister-wins-presidency-after-runoff-vote">ссылка</a></li>
+          <li>Charles de Gaulle is Sentenced to Death // History Today. — <a href="https://www.historytoday.com/archive/months-past/charles-de-gaulle-sentenced-death">ссылка</a></li>
+          <li>Who is Jacinda Ardern? // SBS News, 2017. — <a href="https://www.sbs.com.au/news/article/who-is-jacinda-ardern-meet-new-zealands-new-pm/u83fnej94">ссылка</a></li>
+          <li>Electronic voting since 2005 // id.ee; Online voting: How Estonia counts its electronic votes // ERR. — <a href="https://www.id.ee/index.php?id=31010">ссылка</a>, <a href="https://news.err.ee/1608906230/research-education">ссылка</a></li>
+          <li>Looking back: the Supreme Court decision that ended Nixon’s presidency // National Constitution Center. — <a href="https://constitutioncenter.org/blog/anniversary-of-united-states-v-nixon">ссылка</a>; Nixon Resigns // National Archives (США). — <a href="https://prologue.blogs.archives.gov/?p=37413">ссылка</a></li>
+          <li>Новые правила рекламы в интернете // Tengrinews. — <a href="https://tengrinews.kz/kazakhstan_news/kazahstane-vstupayut-silu-novyie-pravila-kasayuschiesya-527282/">ссылка</a></li>
+          <li>Facebook says as many as 87 million people may have had their data accessed // AP (PBS), 04.04.2018. — <a href="https://www.pbs.org/newshour/nation/facebook-says-as-many-as-87-million-people-may-have-had-their-data-accessed">ссылка</a></li>
+          <li>BEC — rezultate finale, primul tur // Agerpres, 26.11.2024. — <a href="https://agerpres.ro/2024/11/26/prezidentiale2024-bec---rezultate-finale-dupa-centralizarea-proceselor-verbale-de-la-toate-sectiile---1393580">ссылка</a></li>
+          <li>Protect yourself from disinformation // European Commission. — <a href="https://commission.europa.eu/topics/strategic-communication-and-tackling-disinformation/protect-yourself-disinformation_en">ссылка</a></li>
+        </ol>
+      </div>
+      <div>
+        <h3>Фотографии (Wikimedia Commons)</h3>
+        <ol class="sources">
+          <li>Magna Carta (British Library Cotton MS Augustus II.106). Общественное достояние. — <a href="https://commons.wikimedia.org/wiki/File:Magna_Carta_(British_Library_Cotton_MS_Augustus_II.106).jpg">ссылка</a></li>
+          <li>Мавзолей Ходжи Ахмеда Ясави, Туркестан. Автор Petar Milošević, CC BY-SA 4.0. — <a href="https://commons.wikimedia.org/wiki/File:Mausoleum_of_Khoja_Ahmed_Yasavi_in_Turkestan,_Kazakhstan.jpg">ссылка</a></li>
+          <li>Участок № 171, Астана, 15.03.2026. Автор Nurken, CC BY-SA 4.0. — <a href="https://commons.wikimedia.org/wiki/File:2026_Kazakh_constitutional_referendum_at_the_171th_polling_station,_Astana._Ballot_box.jpg">ссылка</a></li>
+          <li>Акорда, Астана, 2021. Автор Vyacheslav Bukharov, CC BY-SA 4.0. — <a href="https://commons.wikimedia.org/wiki/File:Astana-2021-10_-_25.jpg">ссылка</a></li>
+          <li>Тюрьма на острове Роббен. Автор Moheen Reeyad, CC BY-SA 4.0. — <a href="https://commons.wikimedia.org/wiki/File:Maximum_Security_Prison,_Robben_Island_(02).jpg">ссылка</a></li>
+          <li>«О духе законов», 1748, титульный лист. Общественное достояние. — <a href="https://commons.wikimedia.org/wiki/File:Montesquieu,_De_l%27Esprit_des_loix_(1st_ed,_1748,_vol_1,_title_page).jpg">ссылка</a></li>
+          <li>Комплекс «Уотергейт», 2013. Автор Farragutful, CC BY-SA 3.0. — <a href="https://commons.wikimedia.org/wiki/File:2013_Watergate_complex_01.JPG">ссылка</a></li>
+          <li>Верховный суд США. Автор Packer1028, CC0. — <a href="https://commons.wikimedia.org/wiki/File:Supreme_Court_from_Library_of_Congress.jpg">ссылка</a></li>
+        </ol>
+        <p class="small muted">Фото уменьшены и обрезаны под слайд. Лицензии CC BY-SA позволяют это при указании автора.</p>
+      </div>
+    </div>
+    <p class="small muted rv" style="margin-top:0.8rem">Дата обращения ко всем ссылкам: 29.12.2026.</p>
+  </div>
+</section>
+
+<!-- ===================== РЕЗЕРВ ===================== -->
+
+<section class="slide dark opener" id="res" data-speaker="0" data-part="Резерв" data-title="Резерв">
+  <svg class="net" data-net="r" aria-hidden="true"></svg>
+  <div class="inner">
+    <div class="op-grid">
+      <div>
+        <div class="big-n">+</div>
+        <h2 class="rv">Резерв</h2>
+        <p class="q rv">Ответы на вероятные вопросы и запасные задания.</p>
+        <button class="btn ghost small rv" type="button" data-goto="thanks">Вернуться к «Спасибо»</button>
+      </div>
+      <div class="op-art rv"><div class="disc"><svg class="ic"><use href="#i-question"/></svg></div><div class="mini m1"><svg class="ic"><use href="#i-book"/></svg></div><div class="mini m2"><svg class="ic"><use href="#i-check"/></svg></div><div class="mini m3"><svg class="ic"><use href="#i-star"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Здесь deck.js добавит слайды с вопросами преподавателя из SITE.faq -->
+
+<section class="slide" id="q1-game" data-speaker="1" data-part="Резерв" data-title="Задание: политическая или нет">
+  <div class="inner">
+    <div class="game-head rv"><div class="badge"><svg class="ic"><use href="#i-question"/></svg></div><h2 class="h-m">Политическая власть или нет?</h2></div>
+    <div class="quizcard rv" data-game="political"></div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Зал отвечает, спикер нажимает вариант.</li>
+      <li>Подсказка: касается ли решение всего общества.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" id="q3-game" data-speaker="2" data-part="Резерв" data-title="Задание: тип по Веберу">
+  <div class="inner">
+    <div class="game-head rv"><div class="badge"><svg class="ic"><use href="#i-question"/></svg></div><h2 class="h-m">Какой это тип господства?</h2></div>
+    <div class="quizcard rv" data-game="weber"></div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Зал отвечает, спикер нажимает вариант.</li>
+      <li>Подсказка: из-за чего подчиняются — обычай, личность или закон.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" id="q4-kurultai" data-speaker="2" data-part="Резерв" data-title="Выборы в Курултай">
+  <div class="inner">
+    <h2 class="h-m rv">Курултай: первые выборы 23 августа 2026 года</h2>
+    <div class="hemi-wrap">
+      <svg class="hemi rv" id="hemi" viewBox="0 0 400 215" role="img" aria-label="Распределение 145 мест в Курултае по партиям"></svg>
+      <div>
+        <ul class="parties" id="parties"></ul>
+        <div class="stats rv">
+          <div class="stat"><b data-count="145">145</b><span>депутатов</span></div>
+          <div class="stat"><b><span data-count="74.08" data-dec="2">74,08</span>%</b><span>явка</span></div>
+          <div class="stat"><b><span data-count="5">5</span> партий</b><span>прошли</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="src rv">Источники: <a href="https://kapital.kz/naznacheniya/152301/olzhas-bektenov-sohranil-post-premer-ministra.html">Kapital.kz</a>, <a href="https://www.nur.kz/society/2417928-kak-raspredelilis-mandaty-partiy-v-kurultae-posle-vyborov/">Nur.kz</a></p>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Показывать, только если спросят: подробно эту тему ведёт группа по теме 5.</li>
+      <li>Курултай избирается по партийным спискам, прошли пять партий.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" id="q4-time" data-speaker="2" data-part="Резерв" data-title="Как менялась система">
+  <div class="inner">
+    <div class="grid2 time-grid">
+      <div>
+        <h2 class="h-l rv">Как менялась система в Казахстане</h2>
+      </div>
+      <ol class="vtime">
+        <li class="rv"><span class="y">1995</span><p>Конституция. Парламент из двух палат: Сенат и Мажилис.</p></li>
+        <li class="rv"><span class="y">2022</span><p>Референдум: 77,18% «за». Президент на один семилетний срок, восстановлен Конституционный суд.</p></li>
+        <li class="rv"><span class="y">15 марта 2026</span><p>Новая Конституция: 87,15% «за».</p></li>
+        <li class="rv"><span class="y">1 июля 2026</span><p>Вместо Сената и Мажилиса — однопалатный Курултай.</p></li>
+        <li class="rv"><span class="y">23 августа 2026</span><p>Первые выборы в Курултай.</p></li>
+      </ol>
+    </div>
+    <p class="src rv">Источники: <a href="https://tengrinews.kz/kazakhstan_news/obyyavlenyi-itogi-referenduma-v-kazahstane-470419/">итоги референдума 2022</a>, <a href="https://kapital.kz/gosudarstvo/149885/novaya-konstituciya-kazahstana-vstupila-v-silu.html">Kapital.kz</a></p>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Если спросят про историю: многие учебники ещё описывают Сенат и Мажилис.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" id="discuss" data-speaker="0" data-part="Резерв" data-title="Мини-дискуссия">
+  <div class="inner">
+    <h2 class="h-m rv">Мини-дискуссия: 2 минуты на вопрос</h2>
+    <div class="discuss-grid">
+      <ul class="discuss rv" id="discussList"></ul>
+      <div class="clock-box rv" data-timer="120">
+        <div class="ring-box">
+          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44"/></svg>
+          <div class="clock" role="timer">2:00</div>
+        </div>
+        <div class="clock-btns">
+          <button class="btn small t-start" type="button">Старт</button>
+          <button class="btn small t-reset" type="button">Сброс</button>
+          <button class="btn small t-mute" type="button" aria-pressed="false" title="Звук в конце"><svg class="ic"><use href="#i-volume"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="case-steps" data-speaker="0" data-part="Резерв" data-title="Разбор кейса по шагам">
+  <div class="inner">
+    <p class="kicker rv"><svg class="ic"><use href="#i-search"/></svg>Разбор по схеме «Где здесь политика?»</p>
+    <h2 class="h-m rv">Дипфейк накануне выборов: по шагам</h2>
+    <div class="steps4">
+      <div class="step4 rv"><div class="badge red"><svg class="ic"><use href="#i-alert"/></svg></div><div><b>1. Проблема</b><div class="q">Чем это опасно?</div><button class="reveal" type="button">Показать ответ</button><div class="answer" hidden>Подделка может изменить исход выборов, люди перестают доверять информации.</div></div></div>
+      <div class="step4 rv"><div class="badge state"><svg class="ic"><use href="#i-users"/></svg></div><div><b>2. Участники</b><div class="q">Кто вовлечён и чего хочет?</div><button class="reveal" type="button">Показать ответ</button><div class="answer" hidden>Кандидат, авторы фейка, платформа, избирком, граждане.</div></div></div>
+      <div class="step4 rv"><div class="badge violet"><svg class="ic"><use href="#i-book"/></svg></div><div><b>3. Понятия</b><div class="q">Что из курса здесь работает?</div><button class="reveal" type="button">Показать ответ</button><div class="answer" hidden>Власть, легитимность выборов, информационный ресурс, манипуляция.</div></div></div>
+      <div class="step4 rv"><div class="badge people"><svg class="ic"><use href="#i-check"/></svg></div><div><b>4. Решение</b><div class="q">Что вы предложите?</div><button class="reveal" type="button">Показать ответ</button><div class="answer" hidden>Маркировка ИИ-контента по закону, быстрая реакция платформы и избиркома, проверка фактов.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" id="t321" data-speaker="0" data-part="Резерв" data-title="Итог 3–2–1">
+  <svg class="net soft" data-net="h" aria-hidden="true"></svg>
+  <div class="inner">
+    <h2 class="h-l rv">Итог по методу «3–2–1»</h2>
+    <div class="t321">
+      <div class="rv"><div class="n">3</div><p>Три новых понятия</p><button class="reveal" type="button">Пример ответа</button><div class="answer" hidden>Легитимность, разделение властей, пузырь фильтров.</div></div>
+      <div class="rv"><div class="n">2</div><p>Два примера из жизни или IT</p><button class="reveal" type="button">Пример ответа</button><div class="answer" hidden>Закон об ИИ требует предупреждать людей и маркировать созданный ИИ контент. Конституция защищает персональные данные.</div></div>
+      <div class="rv"><div class="n">1</div><p>Одна форма участия молодёжи</p><button class="reveal" type="button">Пример ответа</button><div class="answer" hidden>Выборы, обращения через e-Otinish, студенческое самоуправление.</div></div>
+    </div>
   </div>
 </section>
 
@@ -867,6 +1169,7 @@
 <div class="bar-ui" id="barUi">
   <span class="counter" id="counter">1 / 1</span>
   <div class="ui-btns">
+    <button type="button" id="btnPresenter" title="Окно докладчика (P)">Докладчик</button>
     <button type="button" id="btnNotes" title="Подсказки спикеру (N)">Подсказки</button>
     <button type="button" id="btnOverview" title="Все слайды (O)">Все слайды</button>
     <button type="button" id="btnFull" title="Полный экран (F)">Экран</button>
@@ -881,6 +1184,7 @@
 </div>
 
 <script src="assets/js/data.js"></script>
+<script src="assets/js/qr.js"></script>
 <script src="assets/js/deck.js"></script>
 </body>
 </html>

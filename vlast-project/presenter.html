@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Окно докладчика</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { background: #0b0f26; color: #eef1ff; font: 16px/1.45 "Golos Text", "Segoe UI", Arial, sans-serif; display: grid; grid-template-rows: auto 1fr auto; }
+    header { display: flex; gap: 1rem; align-items: center; padding: 0.8rem 1.2rem; background: #12183a; border-bottom: 1px solid #252c5a; flex-wrap: wrap; }
+    .count { font: 700 1.1rem "Unbounded", sans-serif; }
+    .title { font-weight: 600; font-size: 1.05rem; flex: 1; min-width: 12rem; }
+    .chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.8rem; border-radius: 999px; background: #252c5a; font-weight: 600; font-size: 0.95rem; }
+    .chip i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--c, #9aa6ff); }
+    .timers { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .tbox { background: #1a2150; border-radius: 12px; padding: 0.4rem 0.8rem; min-width: 9rem; }
+    .tbox small { display: block; color: #aab3e6; font-size: 0.8rem; }
+    .tbox b { font: 700 1.5rem "Unbounded", sans-serif; font-variant-numeric: tabular-nums; }
+    .tbox .plan { color: #aab3e6; font-size: 0.85rem; margin-left: 0.3rem; }
+    .tbox.warn { background: #5c4200; }
+    .tbox.over { background: #6b1414; }
+    .bar { height: 4px; background: #2b3366; border-radius: 4px; margin-top: 0.3rem; overflow: hidden; }
+    .bar span { display: block; height: 100%; width: 0; background: #63e6be; }
+    .tbox.warn .bar span { background: #ffd43b; }
+    .tbox.over .bar span { background: #ff6b6b; }
+    button { font: 600 0.95rem "Golos Text", sans-serif; border: 0; border-radius: 999px; padding: 0.55rem 1rem; background: #2b3366; color: #fff; cursor: pointer; }
+    button:hover { background: #3a4488; }
+    button:focus-visible { outline: 3px solid #fcc419; outline-offset: 2px; }
+    main { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1rem; padding: 1rem 1.2rem; min-height: 0; }
+    .col { display: flex; flex-direction: column; gap: 0.6rem; min-height: 0; }
+    .frame { position: relative; width: 100%; aspect-ratio: 1366 / 768; background: #000; border-radius: 12px; overflow: hidden; border: 2px solid #2b3366; }
+    .frame iframe { position: absolute; left: 0; top: 0; width: 1366px; height: 768px; border: 0; transform-origin: 0 0; pointer-events: none; }
+    .frame.cur { border-color: #63e6be; }
+    .lab { color: #aab3e6; font-size: 0.85rem; margin-bottom: 0.3rem; }
+    .notes { background: #fff9db; color: #141a33; border-radius: 12px; padding: 1rem 1.2rem; font-size: 1.2rem; overflow-y: auto; max-height: 46vh; }
+    .notes ul { margin: 0; padding-left: 1.2rem; }
+    .notes li { margin-bottom: 0.45rem; }
+    .notes .tr { margin: 0.6rem 0 0; font-weight: 600; color: #8f5a00; }
+    .alert { display: none; padding: 0.7rem 1rem; border-radius: 12px; background: #5c4200; font-weight: 600; font-size: 1.05rem; }
+    .alert.on { display: block; }
+    .alert.over { background: #6b1414; }
+    footer { display: flex; gap: 0.6rem; justify-content: space-between; align-items: center; padding: 0.7rem 1.2rem; background: #12183a; border-top: 1px solid #252c5a; }
+    footer .nav { display: flex; gap: 0.5rem; }
+    footer .nav button { padding: 0.7rem 1.4rem; font-size: 1.05rem; }
+    .wait { padding: 2rem; font-size: 1.1rem; }
+    .muted { color: #aab3e6; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="count" id="count">— / —</span>
+    <span class="title" id="title">Ожидание связи с презентацией…</span>
+    <span class="chip" id="speaker"><i></i><span>—</span></span>
+    <div class="timers">
+      <div class="tbox" id="tTotal"><small>Общее время</small><b id="total">0:00</b><span class="plan" id="totalPlan"></span></div>
+      <div class="tbox" id="tSpeaker"><small id="spLabel">Блок спикера</small><b id="spTime">0:00</b><span class="plan" id="spPlan"></span><div class="bar"><span id="spBar"></span></div></div>
+      <div class="tbox" id="tSlide"><small>Этот слайд</small><b id="slTime">0:00</b><span class="plan" id="slPlan"></span></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="col">
+      <div class="lab">Сейчас на экране</div>
+      <div class="frame cur" id="fCur"><iframe id="ifCur" title="Текущий слайд" tabindex="-1"></iframe></div>
+      <div class="alert" id="alert"></div>
+    </div>
+    <div class="col">
+      <div class="lab">Следующий слайд: <b id="nextTitle">—</b></div>
+      <div class="frame" id="fNext"><iframe id="ifNext" title="Следующий слайд" tabindex="-1"></iframe></div>
+      <div class="lab">Подсказка спикеру</div>
+      <div class="notes" id="notes">—</div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="nav">
+      <button type="button" id="prev">‹ Назад</button>
+      <button type="button" id="next">Вперёд ›</button>
+    </div>
+    <span class="muted">Стрелки и кликер работают и в этом окне. Таймер стартует при переходе со второго слайда.</span>
+    <div class="nav">
+      <button type="button" id="startStop">Старт</button>
+      <button type="button" id="reset">Сброс</button>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var S = window.SITE || {};
+    var timing = S.timing || {}, blocks = S.blocks || {}, team = S.team || [];
+    var COLORS = { "1": "#6b8afd", "2": "#20c997", "3": "#fcc419", "0": "#e599f7" };
+    var slides = [], index = 0, linked = false;
+    var bc = null;
+    try { bc = new BroadcastChannel("vlast-deck"); } catch (e) { bc = null; }
+    var $ = function (id) { return document.getElementById(id); };
+
+    function name(sp) { sp = String(sp); return sp === "0" ? "Вся команда" : (team[Number(sp) - 1] || "Спикер " + sp); }
+    function fmt(sec) {
+      var neg = sec < 0; sec = Math.abs(Math.round(sec));
+      var m = Math.floor(sec / 60), s = sec % 60;
+      return (neg ? "−" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    }
+    var uid = Math.random().toString(36).slice(2), seq = 0;
+    function send(msg) {
+      msg.uid = uid; msg.seq = ++seq;
+      try { if (window.opener && !window.opener.closed) window.opener.postMessage(msg, "*"); } catch (e) { /* нет связи */ }
+      try { if (bc) bc.postMessage(msg); } catch (e) { /* нет канала */ }
+    }
+
+    /* Таймеры */
+    var running = false, totalSec = 0, speakerSec = 0, slideSec = 0, curSpeaker = null, tick = null;
+    function startTimers() {
+      if (running) return;
+      running = true; $("startStop").textContent = "Пауза";
+      tick = setInterval(function () { totalSec++; speakerSec++; slideSec++; drawTimers(); }, 1000);
+    }
+    function stopTimers() { running = false; clearInterval(tick); $("startStop").textContent = "Продолжить"; }
+    $("startStop").addEventListener("click", function () { if (running) stopTimers(); else startTimers(); });
+    $("reset").addEventListener("click", function () {
+      stopTimers(); totalSec = speakerSec = slideSec = 0; $("startStop").textContent = "Старт"; drawTimers();
+    });
+
+    var mainEnd = function () { var k = slides.findIndex(function (s) { return s.id === "thanks"; }); return k < 0 ? slides.length - 1 : k; };
+    var totalPlan = Object.keys(blocks).reduce(function (a, k) { return a + blocks[k]; }, 0);
+
+    function drawTimers() {
+      if (!slides.length) return;
+      var s = slides[index];
+      $("total").textContent = fmt(totalSec);
+      $("totalPlan").textContent = totalPlan ? "из " + fmt(totalPlan) : "";
+      var plan = blocks[String(s.speaker)] || 0;
+      $("spLabel").textContent = "Блок: " + name(s.speaker);
+      $("spTime").textContent = fmt(speakerSec);
+      $("spPlan").textContent = plan ? "из " + fmt(plan) : "";
+      var left = plan - speakerSec;
+      $("tSpeaker").classList.toggle("warn", plan > 0 && left <= 60 && left >= 0);
+      $("tSpeaker").classList.toggle("over", plan > 0 && left < 0);
+      $("spBar").style.width = plan ? Math.min(100, speakerSec / plan * 100) + "%" : "0";
+      var sp = timing[s.id] || 0;
+      $("slTime").textContent = fmt(slideSec);
+      $("slPlan").textContent = sp ? "из " + fmt(sp) : "";
+      $("tSlide").classList.toggle("over", sp > 0 && slideSec > sp + 15);
+      drawAlert(left, plan);
+    }
+
+    function drawAlert(left, plan) {
+      var a = $("alert"), s = slides[index], n = slides[index + 1];
+      var msg = "", over = false;
+      if (n && index < mainEnd() && String(n.speaker) !== String(s.speaker)) {
+        msg = "Последний слайд блока. Дальше: " + (String(n.speaker) === "0" ? "интерактив, вся команда" : name(n.speaker)) + ".";
+      }
+      if (plan > 0 && left < 0) { msg = "Время блока вышло на " + fmt(-left) + ". " + msg; over = true; }
+      else if (plan > 0 && left <= 60) { msg = "До конца блока " + fmt(left) + ". " + msg; }
+      a.textContent = msg;
+      a.classList.toggle("on", !!msg);
+      a.classList.toggle("over", over);
+    }
+
+    /* Превью слайдов */
+    function fit() {
+      ["fCur", "fNext"].forEach(function (id) {
+        var f = $(id), ifr = f.querySelector("iframe");
+        ifr.style.transform = "scale(" + (f.clientWidth / 1366) + ")";
+      });
+    }
+    window.addEventListener("resize", fit);
+    var loaded = { ifCur: false, ifNext: false };
+    function showIn(frameId, slideId) {
+      var ifr = $(frameId);
+      if (!slideId) { ifr.style.visibility = "hidden"; return; }
+      ifr.style.visibility = "visible";
+      if (!loaded[frameId] && !ifr.dataset.started) {
+        ifr.dataset.started = "1";
+        ifr.src = "index.html?embed=1#" + encodeURIComponent(slideId);
+        ifr.addEventListener("load", function () {
+          loaded[frameId] = true;
+          setTimeout(function () { try { ifr.contentWindow.postMessage({ type: "embed-go", id: ifr.dataset.want }, "*"); } catch (e) { /* нет связи */ } }, 400);
+        }, { once: true });
+      } else if (loaded[frameId]) {
+        try { ifr.contentWindow.postMessage({ type: "embed-go", id: slideId }, "*"); } catch (e) { /* нет связи */ }
+      }
+      ifr.dataset.want = slideId;
+    }
+
+    function draw() {
+      if (!slides.length) return;
+      var s = slides[index], n = slides[index + 1];
+      $("count").textContent = (index + 1) + " / " + slides.length;
+      $("title").textContent = s.part + ": " + s.title;
+      var chip = $("speaker");
+      chip.style.setProperty("--c", COLORS[String(s.speaker)] || "#9aa6ff");
+      chip.querySelector("span").textContent = name(s.speaker);
+      $("nextTitle").textContent = n ? n.title : "конец";
+      $("notes").innerHTML = s.notes || "<p>На этом слайде подсказки нет.</p>";
+      showIn("ifCur", s.id);
+      showIn("ifNext", n ? n.id : null);
+      fit();
+      drawTimers();
+    }
+
+    function setIndex(k) {
+      if (k === index && curSpeaker !== null) return;
+      var prevIndex = index;
+      index = k;
+      var sp = String(slides[index].speaker);
+      if (curSpeaker !== sp) { curSpeaker = sp; speakerSec = 0; }
+      slideSec = 0;
+      if (!running && totalSec === 0 && index > 0 && prevIndex === 0) startTimers();
+      draw();
+    }
+
+    function onMsg(d) {
+      if (!d || typeof d !== "object") return;
+      if (d.type === "deck-init") {
+        linked = true;
+        slides = d.slides || [];
+        if (d.team) team = d.team;
+        curSpeaker = null;
+        setIndex(d.index || 0);
+      } else if (d.type === "deck-state" && slides.length) {
+        setIndex(d.index);
+      }
+    }
+    window.addEventListener("message", function (e) { onMsg(e.data); });
+    if (bc) bc.onmessage = function (e) { onMsg(e.data); };
+
+    (function hello() {
+      if (linked) return;
+      send({ type: "presenter-hello" });
+      setTimeout(hello, 1000);
+    })();
+
+    function nav(dir) { send({ type: "presenter-nav", dir: dir }); }
+    $("prev").addEventListener("click", function () { nav(-1); });
+    $("next").addEventListener("click", function () { nav(1); });
+    document.addEventListener("keydown", function (e) {
+      var k = e.key;
+      if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || k === " ") { e.preventDefault(); nav(1); }
+      else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") { e.preventDefault(); nav(-1); }
+    });
+    drawTimers();
+  })();
+  </script>
+</body>
+</html>
