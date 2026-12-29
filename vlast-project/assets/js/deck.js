@@ -783,28 +783,6 @@
     box.appendChild(el("a", { href: S.pollLink, target: "_blank", rel: "noopener", text: S.pollLink.replace(/^https?:\/\//, "") }));
   })();
 
-  /* ---------- Видео ---------- */
-  (function video() {
-    var box = $("#videoBox");
-    if (!box) return;
-    var v = S.video || {};
-    if (v.url) {
-      var a = el("a", { class: "video-open", href: v.url, target: "_blank", rel: "noopener" }, [icon("i-play"), el("span", { text: "Смотреть видео" })]);
-      box.appendChild(a);
-      if (v.title) box.appendChild(el("p", { class: "video-title", text: v.title }));
-      if (v.source) box.appendChild(el("p", { class: "small muted", text: "Источник: " + v.source }));
-      if (window.QR) {
-        var q = el("div", { class: "qr-img small-qr" });
-        try { q.innerHTML = QR.svg(v.url, { label: "QR-код видео" }); } catch (e) { q.textContent = ""; }
-        box.appendChild(q);
-      }
-    } else {
-      box.classList.add("empty");
-      box.appendChild(icon("i-play"));
-      box.appendChild(el("p", { text: "Видео ещё не выбрано. Разберите три проверки справа." }));
-    }
-  })();
-
   /* ---------- Кнопки перехода к слайду ---------- */
   $$("[data-goto]").forEach(function (b) {
     b.addEventListener("click", function () {
