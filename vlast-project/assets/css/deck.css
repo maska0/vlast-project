@@ -1024,3 +1024,16 @@ html:has(body.scroll-mode) { scroll-behavior: smooth; scroll-snap-type: y proxim
 @media (prefers-reduced-motion: reduce) {
   .deck-mode .is-active .cyc-lines .arc { stroke-dashoffset: 0; }
 }
+
+/* Поправки после проверки 30.12 */
+.deck-mode #feedBars { grid-template-columns: 1fr 1fr; column-gap: 1.2rem; row-gap: 0.45rem; }
+.deck-mode .feed-note { margin-top: 0.8rem; }
+.deck-mode #q2-mech .mech { margin-bottom: 0.9rem; }
+.deck-mode .quizcard { padding: 1.4rem 2rem; }
+.deck-mode .quizcard .situ { font-size: 1.5rem; margin-bottom: 1rem; min-height: 0; }
+.idea-grid .branch { padding: 1rem; }
+.idea-grid .branch h3 { font-size: 1rem; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.venn .mid { top: 80%; }
+.l4 { left: 52%; top: 19%; max-width: 21%; }
+.deck-mode .sources.wide { font-size: 0.74rem; column-gap: 2.6rem; }
+.deck-mode .sources.wide li { margin-bottom: 0.35rem; }
