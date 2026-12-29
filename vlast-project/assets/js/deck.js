@@ -817,6 +817,7 @@
     f.setAttribute("allowfullscreen", "true");
     f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
     f.setAttribute("referrerpolicy", "no-referrer");
+    f.setAttribute("scrolling", "no");
     wrap.appendChild(f);
   }
   if (!S.pollEmbed && $("#vote-live")) $("#vote-live").classList.add("no-live");
