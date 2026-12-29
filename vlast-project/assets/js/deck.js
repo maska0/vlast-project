@@ -772,55 +772,204 @@
   });
   syncMute();
 
-  /* ---------- Опрос с телефонов и живые результаты ---------- */
-  (function phoneVote() {
-    var phone = $("#pollPhone"), hands = $("#pollHands"), tabs = $("#pollTabs"), btn = $("#pollMode");
-    if (!phone || !S.pollLink || !window.QR) return;
-    var p = S.polls[0];
-    $("#pvQ").textContent = p.q;
-    p.opts.forEach(function (o) { $("#pvOpts").appendChild(el("li", { text: o })); });
-    var code = $("#pvCode");
-    code.appendChild(document.createTextNode("Или menti.com, код "));
-    code.appendChild(el("b", { text: S.pollCode || "" }));
-    var qr = $("#pvQr");
-    var q = el("div", { class: "qr-img" });
-    try { q.innerHTML = QR.svg(S.pollLink, { label: "QR-код опроса" }); } catch (e) { q.textContent = ""; }
-    qr.appendChild(q);
-    qr.appendChild(el("p", { text: "Наведите камеру телефона" }));
-    var title = $("#pollTitle"), sub = $("#pollSub");
-    var handTitle = title.textContent, handSub = sub.textContent;
-    function mode(online) {
-      phone.hidden = !online; hands.hidden = online; tabs.hidden = online; $("#pollReset").hidden = online;
-      title.textContent = online ? "Опрос: голосуйте с телефона" : handTitle;
-      sub.textContent = online ? "Отсканируйте QR-код. Голоса сразу появятся на следующем слайде." : handSub;
-      btn.textContent = online ? "Нет интернета? Голосуем руками" : "Вернуться к QR-коду";
+  /* ---------- Опрос с телефонов: 10 вопросов и живые результаты ---------- */
+  var votePoll = (function () {
+    var V = S.vote || {}, Q = V.questions || [];
+    var tiles = $("#vpTiles"), cards = $("#vpCards");
+    var none = { enter: function () {} };
+    if (!tiles || !cards || !Q.length) return none;
+    var COL = ["#9c36b5", "#e64980", "#3657d6", "#e59a12"];
+    var okId = /^[a-z0-9-]{4,24}$/;
+    var online = !!V.db;
+    var data = null, linkOk = null, busy = false, timer = null;
+
+    function plural(n, one, few, many) {
+      var a = n % 10, b = n % 100;
+      if (a === 1 && b !== 11) return one;
+      if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+      return many;
     }
-    btn.hidden = false;
-    var online = true;
-    btn.addEventListener("click", function () { online = !online; mode(online); });
-    mode(true);
+    function today() {
+      var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+      return "d" + d.getFullYear() + (m < 10 ? "0" : "") + m + (day < 10 ? "0" : "") + day;
+    }
+    function rnd(n) {
+      var abc = "abcdefghijkmnpqrstuvwxyz23456789", s = "";
+      for (var i = 0; i < n; i++) s += abc.charAt(Math.floor(Math.random() * abc.length));
+      return s;
+    }
+    // Сессия опроса: своя на каждый день. «Начать опрос заново» создаёт новую,
+    // чтобы ответы прогона не смешались с ответами на защите.
+    var sess = store.get("vote-session", null);
+    if (!sess || sess.day !== today() || !okId.test(sess.id || "")) { sess = { day: today(), id: today() }; store.set("vote-session", sess); }
+
+    function pollUrl() { return V.page + "?s=" + sess.id; }
+    function drawQr() {
+      var box = $("#vpQr");
+      box.innerHTML = "";
+      var q = el("div", { class: "qr-img" });
+      try { q.innerHTML = QR.svg(pollUrl(), { label: "QR-код опроса" }); } catch (e) { q.textContent = ""; }
+      box.appendChild(q);
+      box.appendChild(el("p", { text: "Наведите камеру телефона" }));
+      box.appendChild(el("a", { class: "vp-open small", href: pollUrl(), target: "_blank", rel: "noopener", text: "Открыть опрос на этом устройстве" }));
+      $("#vpSess").textContent = "Сессия: " + sess.id;
+    }
+
+    function tally() {
+      var a = (data && data.a) || {}, seen = (data && data.s) || {}, devs = {}, done = 0;
+      var counts = Q.map(function (q) { return q.o.map(function () { return 0; }); });
+      Object.keys(seen).forEach(function (d) { devs[d] = 1; });
+      Object.keys(a).forEach(function (d) {
+        var row = a[d] || {}, n = 0;
+        devs[d] = 1;
+        Q.forEach(function (q, i) {
+          var v = row["q" + i];
+          if (typeof v === "number" && v >= 0 && v < q.o.length && v === Math.floor(v)) { counts[i][v]++; n++; }
+        });
+        if (n === Q.length) done++;
+      });
+      return { joined: Object.keys(devs).length, done: done, counts: counts };
+    }
+    function sum(arr) { return arr.reduce(function (x, y) { return x + y; }, 0); }
+    function pct(c, n) { return n ? Math.round(c / n * 100) : 0; }
+
+    function drawTiles(t) {
+      $("#vpJoined").textContent = t.joined;
+      $("#vpDone").textContent = t.done;
+      tiles.innerHTML = "";
+      Q.forEach(function (q, i) {
+        var c = t.counts[i], n = sum(c);
+        var stack = el("div", { class: "vp-stack" });
+        c.forEach(function (x, j) { if (x) stack.appendChild(el("i", { style: "width:" + (x / n * 100) + "%;background:" + COL[j % COL.length] })); });
+        tiles.appendChild(el("div", { class: "vp-tile" }, [
+          el("div", { class: "n" }, [String(i + 1), el("em", { text: q.t })]),
+          el("div", { class: "q", text: q.h || q.q }),
+          stack,
+          el("div", { class: "c", text: n + " " + plural(n, "ответ", "ответа", "ответов") })
+        ]));
+      });
+    }
+    function drawCards(t) {
+      var rates = Q.map(function (q, i) { var n = sum(t.counts[i]); return q.r === undefined || !n ? null : pct(t.counts[i][q.r], n); });
+      var known = rates.filter(function (r) { return r !== null; });
+      var best = known.length > 1 ? Math.max.apply(null, known) : null, hard = known.length > 1 ? Math.min.apply(null, known) : null;
+      if (best === hard) { best = null; hard = null; }
+      var sumBox = $("#vpSum");
+      sumBox.innerHTML = "";
+      if (!online) sumBox.appendChild(document.createTextNode("Опрос с телефонов не подключён. Голосуем руками на прошлом слайде."));
+      else if (!t.joined) sumBox.appendChild(document.createTextNode("Пока нет ответов. QR-код для опроса — на прошлом слайде."));
+      else {
+        sumBox.appendChild(document.createTextNode("Участников: "));
+        sumBox.appendChild(el("b", { text: String(t.joined) }));
+        sumBox.appendChild(document.createTextNode(". "));
+        if (known.length) {
+          sumBox.appendChild(document.createTextNode("На вопросы на знание верно в среднем "));
+          sumBox.appendChild(el("b", { text: Math.round(sum(known) / known.length) + "%" }));
+          sumBox.appendChild(document.createTextNode("."));
+        }
+      }
+      if (online && linkOk === false) sumBox.appendChild(el("span", { class: "vp-off", text: data ? " Нет связи с опросом: показаны последние полученные данные." : " Нет связи с опросом. Проверьте интернет." }));
+      cards.innerHTML = "";
+      var bestDone = false, hardDone = false;
+      Q.forEach(function (q, i) {
+        var c = t.counts[i], n = sum(c), top = n ? c.indexOf(Math.max.apply(null, c)) : -1;
+        var card = el("div", { class: "vp-card" });
+        if (rates[i] !== null && rates[i] === best && !bestDone) { card.appendChild(el("span", { class: "vp-badge best", text: "лучше всего знают" })); bestDone = true; }
+        else if (rates[i] !== null && rates[i] === hard && !hardDone) { card.appendChild(el("span", { class: "vp-badge hard", text: "сложнее всего" })); hardDone = true; }
+        card.appendChild(el("div", { class: "n" }, [el("b", { text: String(i + 1) }), q.t]));
+        card.appendChild(el("p", { class: "q", text: q.h || q.q }));
+        (q.s || q.o).forEach(function (o, j) {
+          var p = pct(c[j], n), cls = "vp-opt";
+          if (q.r !== undefined && j === q.r) cls += " ok";
+          else if (q.r === undefined && j === top) cls += " top";
+          var bar = el("i");
+          bar.style.width = p + "%";
+          card.appendChild(el("div", { class: cls }, [
+            el("div", { class: "l" }, [el("span", { text: (q.r === j ? "✓ " : "") + o }), el("b", { text: p + "%" })]),
+            el("div", { class: "vp-bar" }, [bar])
+          ]));
+        });
+        var foot = el("div", { class: "rate" });
+        if (!n) foot.textContent = "Пока нет ответов";
+        else if (q.r === undefined) foot.textContent = "Ответили " + n;
+        else { foot.appendChild(document.createTextNode("Верно: ")); foot.appendChild(el("b", { text: rates[i] + "%" })); foot.appendChild(document.createTextNode(" из " + n)); }
+        card.appendChild(foot);
+        cards.appendChild(card);
+      });
+    }
+    function draw() { var t = tally(); drawTiles(t); drawCards(t); }
+
+    function setLink(ok) {
+      linkOk = ok;
+      var st = $("#vpStatus");
+      st.classList.toggle("off", !ok);
+      $("span", st).textContent = ok ? "Обновляется само, пока зал отвечает" : "Нет связи с опросом. Проверьте интернет или голосуйте руками.";
+    }
+    function pull() {
+      if (busy || !online) return;
+      busy = true;
+      var ctl = window.AbortController ? new AbortController() : null;
+      var stop = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+      var opts = { cache: "no-store" };
+      if (ctl) opts.signal = ctl.signal;
+      fetch(V.db.replace(/\/+$/, "") + "/v/" + sess.id + ".json", opts)
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (j) { data = j || {}; setLink(true); draw(); })
+        .catch(function () { setLink(false); draw(); })
+        .then(function () { clearTimeout(stop); busy = false; });
+    }
+    function run(on) {
+      if (on && !timer && online) { pull(); timer = setInterval(pull, 2500); }
+      if (!on && timer) { clearInterval(timer); timer = null; }
+    }
+
+    // Переключатель «Голосуем руками»
+    var title = $("#pollTitle"), sub = $("#pollSub"), mode = $("#pollMode");
+    var onTitle = title.textContent, onSub = sub.textContent;
+    var hands = false;
+    function setHands(h) {
+      hands = h;
+      $("#vpOnline").hidden = h; $("#pollHands").hidden = !h; $("#pollTabs").hidden = !h; $("#pollReset").hidden = !h;
+      $("#vpNew").hidden = h || !online; $("#vpSess").hidden = h || !online;
+      title.textContent = h ? "Опрос: поднимите руку" : onTitle;
+      sub.textContent = h ? "Считаем руки кнопками «+». Метод быстрого опроса из курса социологии." : onSub;
+      mode.textContent = h ? "Вернуться к QR-коду" : "Нет интернета? Голосуем руками";
+    }
+    mode.hidden = !online;
+    mode.addEventListener("click", function () { setHands(!hands); });
+
+    // «Начать опрос заново»: нужно нажать два раза, чтобы не сбросить случайно
+    var newBtn = $("#vpNew"), newText = newBtn.textContent, armed = null;
+    newBtn.addEventListener("click", function () {
+      if (!armed) {
+        newBtn.textContent = "Нажмите ещё раз: начать заново";
+        armed = setTimeout(function () { newBtn.textContent = newText; armed = null; }, 4000);
+        return;
+      }
+      clearTimeout(armed); armed = null; newBtn.textContent = newText;
+      sess = { day: today(), id: today() + "-" + rnd(3) };
+      store.set("vote-session", sess);
+      data = null; drawQr(); draw(); pull();
+    });
+
+    drawQr();
+    setHands(!online);
+    draw();
+    if (!online) $("#vpStatus").hidden = true;
+
+    // В режиме прокрутки (телефон, узкий экран) обновляем, пока слайд виден
+    var seenNow = {};
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (deckMode) return;
+        es.forEach(function (e) { seenNow[e.target.id] = e.isIntersecting; });
+        run(!!(seenNow.vote || seenNow["vote-live"]));
+      }, { threshold: 0.2 });
+      io.observe($("#vote")); io.observe($("#vote-live"));
+    }
+    window.addEventListener("deck-mode-change", function () { run(false); });
+    return { enter: function (id) { run(id === "vote" || id === "vote-live"); } };
   })();
-  var liveLoaded = false;
-  function loadLive() {
-    var wrap = $("#liveWrap");
-    if (liveLoaded || !wrap || !S.pollEmbed) return;
-    liveLoaded = true;
-    wrap.innerHTML = "";
-    if (!deckMode) {
-      wrap.classList.add("as-link");
-      wrap.appendChild(el("a", { class: "btn primary", href: S.pollEmbed, target: "_blank", rel: "noopener", text: "Открыть результаты" }));
-      return;
-    }
-    var f = document.createElement("iframe");
-    f.src = S.pollEmbed;
-    f.title = "Живые результаты опроса";
-    f.setAttribute("allowfullscreen", "true");
-    f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
-    f.setAttribute("referrerpolicy", "no-referrer");
-    f.setAttribute("scrolling", "no");
-    wrap.appendChild(f);
-  }
-  if (!S.pollEmbed && $("#vote-live")) $("#vote-live").classList.add("no-live");
 
   /* ---------- Кнопки перехода к слайду ---------- */
   $$("[data-goto]").forEach(function (b) {
@@ -1064,7 +1213,7 @@
 
   var onEnter = function (s) {
     if (!deckMode) return;
-    if (s.id === "vote-live") loadLive();
+    if (votePoll) votePoll.enter(s.id);
     $$("[data-count]", s).forEach(countUp);
     if (s.classList.contains("dark")) particles.attach(s); else particles.stop();
   };

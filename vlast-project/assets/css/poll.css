@@ -1,0 +1,31 @@
+/* Страница опроса для телефона */
+:root { --ink: #141a33; --muted: #5a6385; --line: #dde2ef; --a: #9c36b5; --b: #e64980; --ok: #10935f; --tint: #f8e8fb; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; background: #fff; color: var(--ink); font-family: "Golos Text", "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.45; }
+.wrap { max-width: 34rem; min-height: 100vh; margin: 0 auto; padding: 1.2rem 1.25rem 1.4rem; display: flex; flex-direction: column; }
+.top { font-size: 0.82rem; color: var(--muted); display: flex; justify-content: space-between; }
+.prog { height: 6px; border-radius: 6px; background: #eee3f2; margin: 0.6rem 0 1.3rem; overflow: hidden; }
+.prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--a), var(--b)); transition: width 0.4s ease; }
+.kind { font-size: 0.78rem; font-weight: 600; color: var(--a); margin: 0 0 0.35rem; }
+h1 { font-family: "Unbounded", "Golos Text", Arial, sans-serif; font-weight: 500; font-size: 1.25rem; line-height: 1.3; margin: 0 0 1.2rem; letter-spacing: -0.01em; }
+.opts { display: grid; gap: 0.6rem; margin: 0; padding: 0; border: 0; }
+.opt { display: block; width: 100%; text-align: left; font: inherit; font-weight: 500; color: var(--ink); background: #fff;
+       border: 2px solid var(--line); border-radius: 16px; padding: 0.85rem 1rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.opt[aria-checked="true"] { border-color: var(--a); background: var(--tint); }
+.opt:focus-visible, .btn:focus-visible { outline: 3px solid #fcc419; outline-offset: 2px; }
+.bottom { margin-top: auto; padding-top: 1.2rem; }
+.btn { display: block; width: 100%; border: 0; border-radius: 16px; padding: 0.95rem; font: inherit; font-weight: 700; color: #fff; cursor: pointer;
+       background: linear-gradient(90deg, var(--a), var(--b)); }
+.btn[disabled] { opacity: 0.45; cursor: default; }
+.note { font-size: 0.78rem; color: var(--muted); text-align: center; margin: 0.6rem 0 0; }
+.err { color: #a61e1e; font-weight: 600; text-align: center; margin: 0.6rem 0 0; font-size: 0.9rem; }
+.err[hidden] { display: none; }
+.done { text-align: center; margin: auto 0; padding: 2rem 0; }
+.check { width: 4.6rem; height: 4.6rem; border-radius: 50%; background: #d9f4e8; color: var(--ok); display: grid; place-items: center; margin: 0 auto 1.1rem; }
+.check svg { width: 2.2rem; height: 2.2rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.done h1 { margin-bottom: 0.5rem; }
+.score { font-family: "Unbounded", "Golos Text", Arial, sans-serif; font-size: 2.4rem; font-weight: 700; color: var(--a); margin: 1.3rem 0 0.2rem; }
+.muted { color: var(--muted); }
+.msg { margin: auto 0; text-align: center; color: var(--muted); font-size: 1.05rem; }
+@media (prefers-reduced-motion: reduce) { .prog i { transition: none; } }

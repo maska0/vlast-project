@@ -787,7 +787,7 @@
       <div>
         <div class="big-n">?!</div>
         <h2 class="rv">Ваша очередь</h2>
-        <p class="q rv">Опрос, кейс с дискуссией и три вопроса викторины.</p>
+        <p class="q rv">Опрос с телефона на 10 вопросов и кейс с дискуссией.</p>
         <button class="btn ghost small rv" type="button" data-goto="res">Резервные задания</button>
       </div>
       <div class="op-art rv"><div class="disc"><svg class="ic"><use href="#i-users"/></svg></div><div class="mini m1"><svg class="ic"><use href="#i-ballot"/></svg></div><div class="mini m2"><svg class="ic"><use href="#i-chat"/></svg></div><div class="mini m3"><svg class="ic"><use href="#i-award"/></svg></div></div>
@@ -795,57 +795,64 @@
   </div>
   <aside class="notes">
     <ul>
-      <li>Интерактив ведём втроём: Рамина — опрос, Ануар — кейс, Алина — викторина.</li>
+      <li>Интерактив ведём втроём: Рамина — опрос, Алина — его результаты, Ануар — кейс.</li>
       <li>Если время останется, кнопка «Резервные задания».</li>
     </ul>
     <p class="tr">Переход: «Первый вопрос к залу».</p>
   </aside>
 </section>
 
-<section class="slide" id="vote" data-speaker="0" data-part="Интерактив" data-title="Голосование">
+<section class="slide" id="vote" data-speaker="0" data-part="Интерактив" data-title="Опрос с телефона">
   <div class="inner">
     <div class="headrow">
       <div>
-        <h2 class="h-m rv" id="pollTitle">Опрос: поднимите руку</h2>
-        <p class="muted rv" style="margin:0" id="pollSub">Метод быстрого опроса из курса социологии.</p>
+        <h2 class="h-m rv" id="pollTitle">Опрос с телефона: 10 вопросов</h2>
+        <p class="muted rv" style="margin:0" id="pollSub">Отсканируйте QR-код. Вопросы идут по одному, отвечайте в своём темпе. Имена не нужны.</p>
       </div>
-      <div class="tabs rv" id="pollTabs" role="tablist"></div>
+      <div class="tabs rv" id="pollTabs" role="tablist" hidden></div>
     </div>
-    <div class="phone-vote rv" id="pollPhone" hidden>
-      <div>
-        <p class="poll-q" id="pvQ"></p>
-        <ul class="pv-opts" id="pvOpts"></ul>
-        <p class="pv-code" id="pvCode"></p>
+    <div class="vp-grid rv" id="vpOnline">
+      <div class="pv-qr vp-qr" id="vpQr"></div>
+      <div class="vp-live">
+        <div class="vp-counts">
+          <div class="vp-count"><b id="vpJoined">0</b><span>подключились</span></div>
+          <div class="vp-count"><b id="vpDone">0</b><span>ответили на все 10</span></div>
+          <p class="vp-status" id="vpStatus" aria-live="polite"><i class="vp-dot"></i><span>Обновляется само, пока зал отвечает</span></p>
+        </div>
+        <div class="vp-tiles" id="vpTiles"></div>
       </div>
-      <div class="pv-qr" id="pvQr"></div>
     </div>
-    <div class="hands" id="pollHands">
+    <div class="hands" id="pollHands" hidden>
       <div class="rv" id="poll"></div>
     </div>
     <div class="poll-btns rv">
-      <button class="btn small" type="button" id="pollReset">Обнулить вопрос</button>
-      <button class="btn small" type="button" id="pollMode" hidden>Нет интернета? Голосуем руками</button>
+      <button class="btn small" type="button" id="pollMode">Нет интернета? Голосуем руками</button>
+      <button class="btn small" type="button" id="pollReset" hidden>Обнулить вопрос</button>
+      <button class="btn small" type="button" id="vpNew">Начать опрос заново</button>
+      <span class="small muted vp-sess" id="vpSess"></span>
     </div>
   </div>
   <aside class="notes">
     <ul>
-      <li>Показать QR-код, дать на голосование 30–40 секунд. Код можно назвать вслух.</li>
+      <li>Показать QR-код, дать на ответы около двух минут. Счётчик «ответили на все 10» показывает, сколько уже закончили.</li>
+      <li>Перед защитой нажать «Начать опрос заново» два раза подряд, чтобы ответы прогона не смешались.</li>
       <li>Нет интернета — кнопка «Голосуем руками»: считаем руки кнопками «+».</li>
     </ul>
-    <p class="tr">Переход: «Смотрим, что получилось».</p>
+    <p class="tr">Переход: «Смотрим, как ответил зал».</p>
   </aside>
 </section>
 
-<section class="slide" id="vote-live" data-speaker="0" data-part="Интерактив" data-title="Результаты опроса">
+<section class="slide" id="vote-live" data-speaker="0" data-part="Интерактив" data-title="Как ответил зал">
   <div class="inner">
-    <h2 class="h-m rv">Результаты опроса в реальном времени</h2>
-    <div class="live-wrap rv" id="liveWrap"><p class="muted">Результаты появятся здесь, когда откроется слайд.</p></div>
-    <p class="small muted rv center" id="liveNote">Столбики растут сами, пока идёт голосование. Если ничего не загрузилось, значит нет интернета: вернитесь на прошлый слайд и посчитайте руки.</p>
+    <h2 class="h-m rv">Как ответил зал: все 10 вопросов</h2>
+    <p class="vp-sum rv" id="vpSum" aria-live="polite">Пока нет ответов.</p>
+    <p class="vp-legend rv"><span><i class="ok"></i>правильный ответ</span><span><i class="op"></i>самый частый ответ в вопросах на мнение</span></p>
+    <div class="vp-cards rv" id="vpCards"></div>
   </div>
   <aside class="notes">
     <ul>
-      <li>Результаты обновляются сами. Назвать вариант, который побеждает.</li>
-      <li>Связать со схемой «Две системы влияния»: блогеры и алгоритмы — правая половина, государственные СМИ — левая.</li>
+      <li>Цифры обновляются сами. Назвать самый частый ответ в вопросах на мнение и связать со схемой «Две системы влияния».</li>
+      <li>Показать вопрос, который знают лучше всего, и самый сложный. Правильный ответ выделен зелёным.</li>
     </ul>
     <p class="tr">Переход: «Теперь кейс и короткий спор».</p>
   </aside>
@@ -875,28 +882,6 @@
       <li>Прочитать кейс, запустить таймер на 3 минуты.</li>
       <li>Разделить зал: левая половина — «Это власть», правая — «Только влияние».</li>
       <li>Аргументы открывать по одному, после ответов зала. В конце связать с законом об ИИ.</li>
-    </ul>
-    <p class="tr">Переход: «Проверим, что запомнилось: три вопроса».</p>
-  </aside>
-</section>
-
-<section class="slide" id="quiz" data-speaker="0" data-part="Интерактив" data-title="Викторина">
-  <div class="inner">
-    <div class="quiz-wrap">
-      <div>
-        <h2 class="h-m rv">Викторина: три вопроса</h2>
-        <div class="rv" id="quizBox"></div>
-      </div>
-      <div class="qr rv">
-        <img src="assets/img/qr.svg" alt="QR-код со ссылкой на викторину">
-        Все 10 вопросов — на телефоне
-      </div>
-    </div>
-  </div>
-  <aside class="notes">
-    <ul>
-      <li>На экране три вопроса, зал отвечает хором или руками.</li>
-      <li>Кто хочет больше — сканирует QR: там все 10 вопросов.</li>
     </ul>
     <p class="tr">Переход: «Спасибо за внимание».</p>
   </aside>
@@ -1033,6 +1018,28 @@
 </section>
 
 <!-- Здесь deck.js добавит слайды с вопросами преподавателя из SITE.faq -->
+
+<section class="slide" id="quiz" data-speaker="0" data-part="Резерв" data-title="Викторина">
+  <div class="inner">
+    <div class="quiz-wrap">
+      <div>
+        <h2 class="h-m rv">Викторина: три вопроса</h2>
+        <div class="rv" id="quizBox"></div>
+      </div>
+      <div class="qr rv">
+        <img src="assets/img/qr.svg" alt="QR-код со ссылкой на викторину">
+        Все 10 вопросов — на телефоне
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>На экране три вопроса, зал отвечает хором или руками.</li>
+      <li>Кто хочет больше — сканирует QR: там все 10 вопросов.</li>
+    </ul>
+    <p class="tr">Переход: вернуться к «Спасибо» кнопкой на слайде «Резерв».</p>
+  </aside>
+</section>
 
 <section class="slide" id="q1-game" data-speaker="1" data-part="Резерв" data-title="Задание: политическая или нет">
   <div class="inner">
