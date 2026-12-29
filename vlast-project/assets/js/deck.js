@@ -41,6 +41,29 @@
     return n === 0 ? "Вся команда" : (S.team[n - 1] || "Спикер " + n);
   }
 
+  var embed = /[?&]embed=1/.test(location.search);
+  if (embed) document.documentElement.classList.add("embed");
+
+  /* ---------- Резерв: вопросы преподавателя из SITE.faq ---------- */
+  (function faqSlides() {
+    var anchor = document.getElementById("res");
+    if (!anchor || !S.faq) return;
+    var after = anchor;
+    S.faq.forEach(function (f, i) {
+      var sec = el("section", { class: "slide", id: "faq-" + (i + 1), "data-speaker": "0", "data-part": "Резерв", "data-title": "Вопрос: " + f.q });
+      var inner = el("div", { class: "inner" });
+      inner.appendChild(el("p", { class: "kicker rv" }, [icon("i-question"), "Вероятный вопрос " + (i + 1) + " из " + S.faq.length]));
+      inner.appendChild(el("h2", { class: "h-m rv", text: f.q }));
+      var box = el("div", { class: "faq-a rv" });
+      f.a.forEach(function (t) { box.appendChild(el("p", { text: t })); });
+      inner.appendChild(box);
+      inner.appendChild(el("p", { class: "src rv", text: "Источник: " + f.src }));
+      sec.appendChild(inner);
+      after.parentNode.insertBefore(sec, after.nextSibling);
+      after = sec;
+    });
+  })();
+
   /* ---------- Команда ---------- */
   $$("[data-team]").forEach(function (box) {
     S.team.forEach(function (name, i) {
@@ -84,7 +107,9 @@
     var note = $(".notes", slides[current]);
     notesPanel.innerHTML = "";
     notesPanel.appendChild(el("b", { text: "Подсказка спикеру: " + speakerName(slides[current].dataset.speaker) }));
-    notesPanel.appendChild(document.createTextNode(note ? note.textContent : "На этом слайде подсказки нет."));
+    var body = el("div", { class: "nbody" });
+    if (note) body.innerHTML = note.innerHTML; else body.textContent = "На этом слайде подсказки нет.";
+    notesPanel.appendChild(body);
     notesPanel.hidden = !notesOn || !deckMode;
   }
 
@@ -130,16 +155,21 @@
     }
     updateNotes();
     if (typeof onEnter === "function") onEnter(s);
+    if (typeof sendState === "function") sendState();
   }
 
+  var ALIAS = { q1: "q1-def", q2: "q2-flow", q3: "q3-venn", q4: "q4-idea", q5: "q5-agenda" };
   function indexFromHash() {
     var id = decodeURIComponent((location.hash || "").slice(1));
+    if (ALIAS[id]) id = ALIAS[id];
     var i = slides.findIndex(function (s) { return s.id === id; });
     return i < 0 ? 0 : i;
   }
 
   function setMode() {
+    var was = deckMode;
     deckMode = mq.matches;
+    if (was !== deckMode) { try { window.dispatchEvent(new Event("deck-mode-change")); } catch (e) { /* старый браузер */ } }
     document.body.classList.toggle("deck-mode", deckMode);
     document.body.classList.toggle("scroll-mode", !deckMode);
     if (deckMode) {
@@ -232,7 +262,7 @@
   $("#ovClose").addEventListener("click", closeOverview);
 
   document.addEventListener("keydown", function (e) {
-    if (!deckMode || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!deckMode || embed || e.altKey || e.ctrlKey || e.metaKey) return;
     var tag = (e.target.tagName || "").toLowerCase();
     if (tag === "input" || tag === "textarea") return;
     if (!overview.hidden) { if (e.key === "Escape" || e.key === "o" || e.key === "щ") closeOverview(); return; }
@@ -244,6 +274,7 @@
     else if (k === "n" || k === "т") toggleNotes();
     else if (k === "o" || k === "щ") openOverview();
     else if (k === "f" || k === "а") toggleFull();
+    else if (k === "p" || k === "з") openPresenter();
   });
 
   /* Колесо мыши и тачпад: один жест — один слайд */
@@ -447,9 +478,29 @@
   });
 
   /* ---------- Плитки ресурсов ---------- */
-  $$("[data-tiles] .tile").forEach(function (t) {
-    t.addEventListener("click", function () {
-      t.setAttribute("aria-expanded", t.getAttribute("aria-expanded") === "true" ? "false" : "true");
+  /* Открыта только одна карточка, иначе слайд не помещается */
+  $$("[data-tiles]").forEach(function (box) {
+    var tiles = $$(".tile", box);
+    var detail = box.dataset.detail ? document.getElementById(box.dataset.detail) : null;
+    var empty = detail ? detail.innerHTML : "";
+    tiles.forEach(function (t) {
+      t.addEventListener("click", function () {
+        var open = t.getAttribute("aria-expanded") !== "true";
+        tiles.forEach(function (o) { o.setAttribute("aria-expanded", "false"); });
+        t.setAttribute("aria-expanded", open ? "true" : "false");
+        if (detail) {
+          if (!open) { detail.innerHTML = empty; detail.classList.remove("on"); return; }
+          var ex = $(".ex", t);
+          detail.innerHTML = "";
+          detail.appendChild(el("h3", { text: $("h3", t).textContent }));
+          var body = el("div", { class: "td-body" });
+          body.innerHTML = ex.innerHTML;
+          var img = $("img", body);
+          if (img) { detail.classList.add("has-pic"); detail.insertBefore(img, detail.firstChild); } else detail.classList.remove("has-pic");
+          detail.appendChild(body);
+          detail.classList.remove("on"); void detail.offsetWidth; detail.classList.add("on");
+        }
+      });
     });
   });
 
@@ -633,9 +684,10 @@
     draw();
   })();
 
-  /* ---------- Дискуссия и таймер ---------- */
+  /* ---------- Дискуссия (резерв) ---------- */
   (function discussion() {
     var list = $("#discussList");
+    if (!list) return;
     S.discuss.forEach(function (q) {
       var b = el("button", { type: "button", "aria-pressed": "false", text: q });
       b.addEventListener("click", function () {
@@ -643,13 +695,65 @@
       });
       list.appendChild(el("li", null, [b]));
     });
-    var clock = $("#clock"), start = $("#timerStart"), ring = $("#ring");
-    var C = 2 * Math.PI * 44, FULL = 120, left = FULL, timer = null;
+  })();
+
+  /* ---------- Позиции в споре к кейсу ---------- */
+  (function debate() {
+    var box = $("#debate"), d = S.debate;
+    if (!box || !d) return;
+    box.appendChild(el("p", { class: "debate-q", text: d.q }));
+    var cols = el("div", { class: "debate-cols" });
+    [["power", "Это власть", "i-bolt"], ["influence", "Это только влияние", "i-megaphone"]].forEach(function (side) {
+      var col = el("div", { class: "pos " + side[0] }, [el("h3", null, [icon(side[2]), side[1]])]);
+      d[side[0]].forEach(function (arg, i) {
+        var b = el("button", { type: "button", class: "reveal", text: "Аргумент " + (i + 1) });
+        var a = el("div", { class: "answer", text: arg });
+        a.hidden = true;
+        b.addEventListener("click", function () { a.hidden = !a.hidden; b.textContent = a.hidden ? "Аргумент " + (i + 1) : "Скрыть"; });
+        col.appendChild(el("div", { class: "arg" }, [b, a]));
+      });
+      cols.appendChild(col);
+    });
+    box.appendChild(cols);
+  })();
+
+  /* ---------- Таймеры: цвет и короткий сигнал в конце ---------- */
+  var muted = store.get("timer-muted", false);
+  function beep() {
+    if (muted) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      var ctx = new AC();
+      [0, 0.35, 0.7].forEach(function (t) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.value = 880;
+        g.gain.setValueAtTime(0.0001, ctx.currentTime + t);
+        g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + 0.25);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.3);
+      });
+      setTimeout(function () { try { ctx.close(); } catch (e) { /* нет звука */ } }, 1500);
+    } catch (e) { /* звук недоступен */ }
+  }
+  function syncMute() {
+    $$(".t-mute").forEach(function (b) {
+      b.setAttribute("aria-pressed", muted ? "true" : "false");
+      b.setAttribute("aria-label", muted ? "Звук выключен" : "Звук включён");
+      b.innerHTML = "";
+      b.appendChild(icon(muted ? "i-mute" : "i-volume"));
+    });
+  }
+  $$("[data-timer]").forEach(function (box) {
+    var FULL = parseInt(box.dataset.timer, 10) || 120, left = FULL, timer = null;
+    var clock = $(".clock", box), ring = $(".fg", box), start = $(".t-start", box);
+    var C = 2 * Math.PI * 44;
     ring.style.strokeDasharray = C;
     function show() {
       var m = Math.floor(left / 60), s = left % 60;
       clock.textContent = m + ":" + (s < 10 ? "0" : "") + s;
-      clock.classList.toggle("end", left === 0);
+      box.classList.toggle("warn", left > 0 && left <= 30);
+      box.classList.toggle("done", left === 0);
       ring.style.strokeDashoffset = C * (1 - left / FULL);
     }
     start.addEventListener("click", function () {
@@ -658,26 +762,75 @@
       start.textContent = "Пауза";
       timer = setInterval(function () {
         left--; show();
-        if (left <= 0) { clearInterval(timer); timer = null; start.textContent = "Старт"; }
+        if (left <= 0) { clearInterval(timer); timer = null; start.textContent = "Старт"; beep(); }
       }, 1000);
     });
-    $("#timerReset").addEventListener("click", function () { clearInterval(timer); timer = null; left = FULL; start.textContent = "Старт"; show(); });
+    $(".t-reset", box).addEventListener("click", function () { clearInterval(timer); timer = null; left = FULL; start.textContent = "Старт"; show(); });
+    $(".t-mute", box).addEventListener("click", function () { muted = !muted; store.set("timer-muted", muted); syncMute(); });
     show();
+  });
+  syncMute();
+
+  /* ---------- Внешний опрос по ссылке ---------- */
+  (function pollLink() {
+    var box = $("#pollLink");
+    if (!box || !S.pollLink || !window.QR) return;
+    box.hidden = false;
+    var q = el("div", { class: "qr-img" });
+    try { q.innerHTML = QR.svg(S.pollLink, { label: "QR-код опроса" }); } catch (e) { q.textContent = ""; }
+    box.appendChild(q);
+    box.appendChild(el("p", { text: "Голосуйте с телефона" }));
+    box.appendChild(el("a", { href: S.pollLink, target: "_blank", rel: "noopener", text: S.pollLink.replace(/^https?:\/\//, "") }));
   })();
+
+  /* ---------- Видео ---------- */
+  (function video() {
+    var box = $("#videoBox");
+    if (!box) return;
+    var v = S.video || {};
+    if (v.url) {
+      var a = el("a", { class: "video-open", href: v.url, target: "_blank", rel: "noopener" }, [icon("i-play"), el("span", { text: "Смотреть видео" })]);
+      box.appendChild(a);
+      if (v.title) box.appendChild(el("p", { class: "video-title", text: v.title }));
+      if (v.source) box.appendChild(el("p", { class: "small muted", text: "Источник: " + v.source }));
+      if (window.QR) {
+        var q = el("div", { class: "qr-img small-qr" });
+        try { q.innerHTML = QR.svg(v.url, { label: "QR-код видео" }); } catch (e) { q.textContent = ""; }
+        box.appendChild(q);
+      }
+    } else {
+      box.classList.add("empty");
+      box.appendChild(icon("i-play"));
+      box.appendChild(el("p", { text: "Видео ещё не выбрано. Разберите три проверки справа." }));
+    }
+  })();
+
+  /* ---------- Кнопки перехода к слайду ---------- */
+  $$("[data-goto]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var i = slides.findIndex(function (s) { return s.id === b.dataset.goto; });
+      if (i >= 0) navigate(i);
+    });
+  });
 
   /* ---------- Викторина ---------- */
   (function quiz() {
     var box = $("#quizBox");
-    var i, right;
-    function begin() { i = 0; right = 0; ask(); }
+    var i, right, list, full = false;
+    function pick() {
+      if (deckMode && !full && S.quizScreen && S.quizScreen.length) return S.quizScreen.map(function (k) { return S.quiz[k]; });
+      return S.quiz;
+    }
+    function begin() { list = pick(); i = 0; right = 0; ask(); }
+    window.addEventListener("deck-mode-change", function () { begin(); });
     function ask() {
-      var q = S.quiz[i];
+      var q = list[i];
       box.innerHTML = "";
-      box.appendChild(el("p", { class: "small muted", text: "Вопрос " + (i + 1) + " из " + S.quiz.length }));
+      box.appendChild(el("p", { class: "small muted", text: "Вопрос " + (i + 1) + " из " + list.length }));
       box.appendChild(el("p", { class: "poll-q", style: "font-size:1.4rem;margin-bottom:1rem", text: q.q }));
       var opts = el("div", { class: "qopts" });
       var exp = el("p", { class: "qexp", "aria-live": "polite" });
-      var nextBtn = el("button", { type: "button", class: "btn primary small", text: i + 1 < S.quiz.length ? "Следующий вопрос" : "Результат" });
+      var nextBtn = el("button", { type: "button", class: "btn primary small", text: i + 1 < list.length ? "Следующий вопрос" : "Результат" });
       nextBtn.hidden = true;
       var order = q.a.map(function (_, k) { return k; });
       for (var k = order.length - 1; k > 0; k--) { var r = Math.floor(Math.random() * (k + 1)); var t = order[k]; order[k] = order[r]; order[r] = t; }
@@ -694,18 +847,24 @@
         });
         opts.appendChild(b);
       });
-      nextBtn.addEventListener("click", function () { i++; if (i < S.quiz.length) ask(); else finish(); });
+      nextBtn.addEventListener("click", function () { i++; if (i < list.length) ask(); else finish(); });
       box.appendChild(opts); box.appendChild(exp); box.appendChild(nextBtn);
     }
     function finish() {
-      var n = S.quiz.length;
-      var msg = right >= 9 ? "Отлично, вы хорошо разобрались в теме." : right >= 6 ? "Хороший результат." : "Стоит ещё раз посмотреть слайды.";
+      var n = list.length;
+      var share = right / n;
+      var msg = share >= 0.9 ? "Отлично, вы хорошо разобрались в теме." : share >= 0.6 ? "Хороший результат." : "Стоит ещё раз посмотреть слайды.";
       box.innerHTML = "";
       box.appendChild(el("div", { class: "qresult", text: right + " из " + n }));
       box.appendChild(el("p", { text: msg }));
       var again = el("button", { type: "button", class: "btn primary small", text: "Пройти ещё раз" });
       again.addEventListener("click", begin);
       box.appendChild(again);
+      if (list.length < S.quiz.length) {
+        var all = el("button", { type: "button", class: "btn small", text: "Все " + S.quiz.length + " вопросов" });
+        all.addEventListener("click", function () { full = true; begin(); });
+        box.appendChild(all);
+      }
     }
     begin();
   })();
@@ -892,6 +1051,63 @@
     if (s.classList.contains("dark")) particles.attach(s); else particles.stop();
   };
 
+  /* ---------- Окно докладчика (клавиша P) ---------- */
+  var presenterWin = null, bc = null;
+  try { bc = new BroadcastChannel("vlast-deck"); } catch (e) { bc = null; }
+  function slideInfo() {
+    return slides.map(function (s) {
+      var n = $(".notes", s);
+      return { id: s.id, title: s.dataset.title, part: s.dataset.part, speaker: s.dataset.speaker, notes: n ? n.innerHTML : "" };
+    });
+  }
+  function post(msg) {
+    if (embed) return;
+    try { if (presenterWin && !presenterWin.closed) presenterWin.postMessage(msg, "*"); } catch (e) { /* окно закрыто */ }
+    try { if (bc) bc.postMessage(msg); } catch (e) { /* канал недоступен */ }
+  }
+  var sendState = function () { post({ type: "deck-state", index: current }); };
+  function sendInit() { post({ type: "deck-init", index: current, slides: slideInfo(), team: S.team }); }
+  function openPresenter() {
+    if (embed) return;
+    presenterWin = window.open("presenter.html", "vlast-presenter", "width=1280,height=800");
+    if (!presenterWin) alert("Разрешите всплывающие окна, чтобы открыть окно докладчика.");
+  }
+  $("#btnPresenter").addEventListener("click", openPresenter);
+  var seen = {};
+  function onMessage(d) {
+    if (!d || typeof d !== "object") return;
+    if (d.uid && d.seq) {
+      var key = d.uid + ":" + d.seq;
+      if (seen[key]) return;
+      seen[key] = true;
+    }
+    if (embed) {
+      if (d.type === "embed-go") {
+        var k = slides.findIndex(function (s) { return s.id === d.id; });
+        if (k >= 0) go(k, true);
+      }
+      return;
+    }
+    if (d.type === "presenter-hello") sendInit();
+    else if (d.type === "presenter-nav") {
+      if (d.dir === 1) next();
+      else if (d.dir === -1) prev();
+      else if (typeof d.to === "number") navigate(d.to);
+    }
+  }
+  window.addEventListener("message", function (e) {
+    if (!embed && e.data && e.data.type === "presenter-hello" && e.source && e.source !== window) presenterWin = e.source;
+    if (e.source && presenterWin && e.source !== presenterWin && e.source !== window.parent) return;
+    onMessage(e.data);
+  });
+  if (bc) bc.onmessage = function (e) { onMessage(e.data); };
+
   setMode();
   window.addEventListener("hashchange", function () { if (deckMode) go(indexFromHash(), true); });
+  function resetScroll() {
+    if (!deckMode) return;
+    var d = $("#deck"); d.scrollLeft = 0; d.scrollTop = 0;
+    slides.forEach(function (s) { s.scrollLeft = 0; });
+  }
+  window.addEventListener("load", function () { resetScroll(); setTimeout(resetScroll, 300); });
 })();
