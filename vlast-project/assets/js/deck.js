@@ -1052,13 +1052,13 @@
     if (!presenterWin) alert("Разрешите всплывающие окна, чтобы открыть окно докладчика.");
   }
   $("#btnPresenter").addEventListener("click", openPresenter);
-  var seen = {};
+  var gotMsg = {};
   function onMessage(d) {
     if (!d || typeof d !== "object") return;
     if (d.uid && d.seq) {
       var key = d.uid + ":" + d.seq;
-      if (seen[key]) return;
-      seen[key] = true;
+      if (gotMsg[key]) return;
+      gotMsg[key] = true;
     }
     if (embed) {
       if (d.type === "embed-go") {
