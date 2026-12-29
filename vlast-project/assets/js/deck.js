@@ -492,7 +492,8 @@
           if (!open) { detail.innerHTML = empty; detail.classList.remove("on"); return; }
           var ex = $(".ex", t);
           detail.innerHTML = "";
-          detail.appendChild(el("h3", { text: $("h3", t).textContent }));
+          var hc = $("h3", t).cloneNode(true); $$(".tip", hc).forEach(function (x) { x.remove(); });
+          detail.appendChild(el("h3", { text: hc.textContent.replace(/\s+/g, " ").trim() }));
           var body = el("div", { class: "td-body" });
           body.innerHTML = ex.innerHTML;
           var img = $("img", body);
