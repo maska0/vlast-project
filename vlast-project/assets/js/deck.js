@@ -772,17 +772,54 @@
   });
   syncMute();
 
-  /* ---------- Внешний опрос по ссылке ---------- */
-  (function pollLink() {
-    var box = $("#pollLink");
-    if (!box || !S.pollLink || !window.QR) return;
-    box.hidden = false;
+  /* ---------- Опрос с телефонов и живые результаты ---------- */
+  (function phoneVote() {
+    var phone = $("#pollPhone"), hands = $("#pollHands"), tabs = $("#pollTabs"), btn = $("#pollMode");
+    if (!phone || !S.pollLink || !window.QR) return;
+    var p = S.polls[0];
+    $("#pvQ").textContent = p.q;
+    p.opts.forEach(function (o) { $("#pvOpts").appendChild(el("li", { text: o })); });
+    var code = $("#pvCode");
+    code.appendChild(document.createTextNode("Или menti.com, код "));
+    code.appendChild(el("b", { text: S.pollCode || "" }));
+    var qr = $("#pvQr");
     var q = el("div", { class: "qr-img" });
     try { q.innerHTML = QR.svg(S.pollLink, { label: "QR-код опроса" }); } catch (e) { q.textContent = ""; }
-    box.appendChild(q);
-    box.appendChild(el("p", { text: "Голосуйте с телефона" }));
-    box.appendChild(el("a", { href: S.pollLink, target: "_blank", rel: "noopener", text: S.pollLink.replace(/^https?:\/\//, "") }));
+    qr.appendChild(q);
+    qr.appendChild(el("p", { text: "Наведите камеру телефона" }));
+    var title = $("#pollTitle"), sub = $("#pollSub");
+    var handTitle = title.textContent, handSub = sub.textContent;
+    function mode(online) {
+      phone.hidden = !online; hands.hidden = online; tabs.hidden = online; $("#pollReset").hidden = online;
+      title.textContent = online ? "Опрос: голосуйте с телефона" : handTitle;
+      sub.textContent = online ? "Отсканируйте QR-код. Голоса сразу появятся на следующем слайде." : handSub;
+      btn.textContent = online ? "Нет интернета? Голосуем руками" : "Вернуться к QR-коду";
+    }
+    btn.hidden = false;
+    var online = true;
+    btn.addEventListener("click", function () { online = !online; mode(online); });
+    mode(true);
   })();
+  var liveLoaded = false;
+  function loadLive() {
+    var wrap = $("#liveWrap");
+    if (liveLoaded || !wrap || !S.pollEmbed) return;
+    liveLoaded = true;
+    wrap.innerHTML = "";
+    if (!deckMode) {
+      wrap.classList.add("as-link");
+      wrap.appendChild(el("a", { class: "btn primary", href: S.pollEmbed, target: "_blank", rel: "noopener", text: "Открыть результаты" }));
+      return;
+    }
+    var f = document.createElement("iframe");
+    f.src = S.pollEmbed;
+    f.title = "Живые результаты опроса";
+    f.setAttribute("allowfullscreen", "true");
+    f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
+    f.setAttribute("referrerpolicy", "no-referrer");
+    wrap.appendChild(f);
+  }
+  if (!S.pollEmbed && $("#vote-live")) $("#vote-live").classList.add("no-live");
 
   /* ---------- Кнопки перехода к слайду ---------- */
   $$("[data-goto]").forEach(function (b) {
@@ -1026,6 +1063,7 @@
 
   var onEnter = function (s) {
     if (!deckMode) return;
+    if (s.id === "vote-live") loadLive();
     $$("[data-count]", s).forEach(countUp);
     if (s.classList.contains("dark")) particles.attach(s); else particles.stop();
   };

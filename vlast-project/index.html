@@ -796,21 +796,46 @@
   <div class="inner">
     <div class="headrow">
       <div>
-        <h2 class="h-m rv">Опрос: поднимите руку</h2>
-        <p class="muted rv" style="margin:0">Метод быстрого опроса из курса социологии.</p>
+        <h2 class="h-m rv" id="pollTitle">Опрос: поднимите руку</h2>
+        <p class="muted rv" style="margin:0" id="pollSub">Метод быстрого опроса из курса социологии.</p>
       </div>
       <div class="tabs rv" id="pollTabs" role="tablist"></div>
     </div>
-    <div class="poll-grid">
-      <div class="rv" id="poll"></div>
-      <div class="poll-link rv" id="pollLink" hidden></div>
+    <div class="phone-vote rv" id="pollPhone" hidden>
+      <div>
+        <p class="poll-q" id="pvQ"></p>
+        <ul class="pv-opts" id="pvOpts"></ul>
+        <p class="pv-code" id="pvCode"></p>
+      </div>
+      <div class="pv-qr" id="pvQr"></div>
     </div>
-    <button class="btn small rv" type="button" id="pollReset">Обнулить вопрос</button>
+    <div class="hands" id="pollHands">
+      <div class="rv" id="poll"></div>
+    </div>
+    <div class="poll-btns rv">
+      <button class="btn small" type="button" id="pollReset">Обнулить вопрос</button>
+      <button class="btn small" type="button" id="pollMode" hidden>Нет интернета? Голосуем руками</button>
+    </div>
   </div>
   <aside class="notes">
     <ul>
-      <li>Прочитать вопрос, попросить поднять руки за каждый вариант.</li>
-      <li>Отметить количество кнопками «+». На всё — одна минута.</li>
+      <li>Показать QR-код, дать на голосование 30–40 секунд. Код можно назвать вслух.</li>
+      <li>Нет интернета — кнопка «Голосуем руками»: считаем руки кнопками «+».</li>
+    </ul>
+    <p class="tr">Переход: «Смотрим, что получилось».</p>
+  </aside>
+</section>
+
+<section class="slide" id="vote-live" data-speaker="0" data-part="Интерактив" data-title="Результаты опроса">
+  <div class="inner">
+    <h2 class="h-m rv">Результаты опроса в реальном времени</h2>
+    <div class="live-wrap rv" id="liveWrap"><p class="muted">Результаты появятся здесь, когда откроется слайд.</p></div>
+    <p class="small muted rv center" id="liveNote">Столбики растут сами, пока идёт голосование. Если ничего не загрузилось, значит нет интернета: вернитесь на прошлый слайд и посчитайте руки.</p>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Результаты обновляются сами. Назвать вариант, который побеждает.</li>
+      <li>Связать со схемой «Две системы влияния»: блогеры и алгоритмы — правая половина, государственные СМИ — левая.</li>
     </ul>
     <p class="tr">Переход: «Теперь кейс и короткий спор».</p>
   </aside>

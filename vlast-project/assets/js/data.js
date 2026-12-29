@@ -12,14 +12,17 @@ SITE.timing = {
   "q3-venn": 50, "q3-matrix": 60, "q3-evote": 50, "q3-weber": 50,
   "q4-idea": 45, "q4-scheme": 55, "q4-checks": 50, "q4-watergate": 50,
   "q5-agenda": 50, "q5-feed": 75, "q5-cases": 100, "q5-kz": 55, "q5-rel": 45, "outro": 40,
-  "act": 15, "vote": 60, "case": 180, "quiz": 120, "thanks": 20
+  "act": 15, "vote": 40, "vote-live": 50, "case": 180, "quiz": 120, "thanks": 20
 };
 // Сколько секунд на весь блок спикера (0 — интерактив всей командой)
-SITE.blocks = { "1": 400, "2": 410, "3": 365, "0": 395 };
+SITE.blocks = { "1": 400, "2": 410, "3": 365, "0": 425 };
 
-// Ссылка на внешний опрос (Mentimeter, Google Forms и т.п.).
-// Если вписать адрес, на слайде голосования появятся QR-код и ссылка.
-SITE.pollLink = "";
+// Опрос с телефонов (Mentimeter). Если pollLink пустой, на слайде остаётся подсчёт рук.
+// pollLink — ссылка для голосования (из неё делается QR-код), pollCode — код для menti.com,
+// pollEmbed — живые результаты для следующего слайда. Код действует до 13.01.2027, ссылка постоянная.
+SITE.pollLink = "https://www.menti.com/alaicmf1rsa2";
+SITE.pollCode = "7657 2804";
+SITE.pollEmbed = "https://www.mentimeter.com/app/presentation/al4gju97fjqwcwk4r9kcegauvdbbbdff/embed";
 
 // Итоги выборов в Курултай 23 августа 2026 года
 SITE.parties = [
