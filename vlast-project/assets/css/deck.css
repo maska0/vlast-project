@@ -1083,3 +1083,29 @@ html:has(body.scroll-mode) { scroll-behavior: smooth; scroll-snap-type: y proxim
   .checks2 { grid-template-columns: 1fr; }
 }
 
+/* Сдержки и противовесы: схема без пересечений (на проекторе), карточки — на телефоне */
+.chkmap { position: relative; width: min(100%, calc((100vh - 22.5rem) * 1000 / 330)); aspect-ratio: 1000 / 330; margin: 0.6rem auto 0; display: none; }
+.deck-mode .chkmap { display: block; }
+.deck-mode #q4-checks .checks2 { display: none; }
+.mlines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mlines .marc { fill: none; stroke: var(--a); stroke-width: 4; stroke-linecap: round; }
+.mlines marker path { fill: var(--a); }
+.deck-mode .is-active .mlines .marc { stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw 0.9s var(--ease) forwards; }
+.deck-mode .is-active .mlines .m2 { animation-delay: 0.2s; } .deck-mode .is-active .mlines .m3 { animation-delay: 0.4s; }
+.deck-mode .is-active .mlines .m4 { animation-delay: 0.6s; } .deck-mode .is-active .mlines .m5 { animation-delay: 0.8s; } .deck-mode .is-active .mlines .m6 { animation-delay: 1s; }
+.mnode { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.85rem; border-radius: 999px; color: #fff; font-family: var(--font-display); font-size: 0.8rem; white-space: nowrap; box-shadow: var(--shadow); z-index: 2; }
+.mnode b { font-weight: 600; } .mnode .ic { width: 1.2rem; height: 1.2rem; }
+.mnode.kur { background: linear-gradient(135deg, #4c6ef5, #3657d6); }
+.mnode.gov { background: linear-gradient(135deg, #20c997, #0b6b4f); }
+.mnode.court { background: linear-gradient(135deg, #9775fa, #5f3dc4); }
+.mnode.pres { background: linear-gradient(135deg, #ffa94d, #e8590c); }
+.mnode.cit { background: linear-gradient(135deg, #38d9a9, #0b9b72); }
+.mlab { position: absolute; margin: 0; font-size: 0.85rem; line-height: 1.3; background: rgba(255,255,255,0.95); border-radius: var(--r-s); padding: 0.32rem 0.6rem; box-shadow: var(--shadow); white-space: nowrap; z-index: 1; }
+.mlab i { font-style: normal; font-weight: 700; color: var(--a); }
+.ml1 { left: 35%; top: 15.2%; transform: translate(-50%, calc(-100% - 0.6rem)); }
+.ml2 { left: 66.8%; top: 15.2%; transform: translate(-50%, 0.7rem); text-align: center; }
+.ml3 { left: 51.5%; top: 50%; transform: translate(0, -50%); }
+.ml4 { left: 69.2%; top: 84.8%; transform: translate(-50%, calc(-100% - 0.6rem)); }
+.ml5 { left: 84.5%; top: 50%; transform: translate(-100%, -50%); text-align: right; }
+.ml6 { left: 15.5%; top: 50%; transform: translate(0, -50%); }
+

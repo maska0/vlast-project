@@ -554,7 +554,30 @@
 <section class="slide" id="q4-checks" data-speaker="2" data-part="Вопрос 4" data-title="Сдержки и противовесы">
   <div class="inner">
     <h2 class="h-m rv">Сдержки и противовесы: каждая ветвь проверяет другую</h2>
-    <p class="lead rv">Четыре «тормоза». Стрелка показывает, кто кого может остановить.</p>
+    <p class="lead rv">Стрелка показывает, кто кого может проверить или остановить.</p>
+    <div class="chkmap rv" aria-label="Схема сдержек и противовесов">
+      <svg class="mlines" viewBox="0 0 1000 330" aria-hidden="true">
+        <defs><marker id="arw2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker></defs>
+        <path class="marc m1" d="M288 50 H412" marker-end="url(#arw2)"/>
+        <path class="marc m2" d="M588 50 H748" marker-end="url(#arw2)"/>
+        <path class="marc m3" d="M500 76 V250" marker-end="url(#arw2)"/>
+        <path class="marc m4" d="M772 280 H612" marker-end="url(#arw2)"/>
+        <path class="marc m5" d="M860 254 V80" marker-end="url(#arw2)"/>
+        <path class="marc m6" d="M140 254 V80" marker-end="url(#arw2)"/>
+      </svg>
+      <div class="mnode court" style="left:14%;top:15.2%"><svg class="ic"><use href="#i-const"/></svg><b>Конституционный суд</b></div>
+      <div class="mnode kur" style="left:50%;top:15.2%"><svg class="ic"><use href="#i-landmark"/></svg><b>Курултай</b></div>
+      <div class="mnode gov" style="left:86%;top:15.2%"><svg class="ic"><use href="#i-briefcase"/></svg><b>Правительство</b></div>
+      <div class="mnode cit" style="left:14%;top:84.8%"><svg class="ic"><use href="#i-users"/></svg><b>Граждане</b></div>
+      <div class="mnode court" style="left:50%;top:84.8%"><svg class="ic"><use href="#i-scales"/></svg><b>Верховный суд</b></div>
+      <div class="mnode pres" style="left:86%;top:84.8%"><svg class="ic"><use href="#i-flag"/></svg><b>Президент</b></div>
+      <p class="mlab ml1">проверяет законы <i>раздел VII</i></p>
+      <p class="mlab ml2">согласие на премьера,<br>вотум недоверия <i>ст. 56</i></p>
+      <p class="mlab ml3">избирает судей <i>ст. 56</i></p>
+      <p class="mlab ml4">предлагает судей</p>
+      <p class="mlab ml5">назначает<br>премьер-министра</p>
+      <p class="mlab ml6">может обратиться <i>ст. 73</i></p>
+    </div>
     <div class="checks2">
       <div class="chk rv"><div class="chk-who"><span class="nchip kur"><svg class="ic"><use href="#i-landmark"/></svg>Курултай</span><svg class="chk-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg><span class="nchip gov"><svg class="ic"><use href="#i-briefcase"/></svg>Правительство</span></div><p>Даёт согласие на назначение премьер-министра. Может выразить Правительству вотум недоверия.</p><span class="chk-art">ст. 56</span></div>
       <div class="chk rv"><div class="chk-who"><span class="nchip court"><svg class="ic"><use href="#i-const"/></svg>Конституционный суд</span><svg class="chk-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg><span class="nchip kur"><svg class="ic"><use href="#i-landmark"/></svg>Курултай</span></div><p>Проверяет, не противоречат ли законы Курултая Конституции.</p><span class="chk-art">раздел VII</span></div>
