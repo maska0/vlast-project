@@ -1003,6 +1003,10 @@ html:has(body.scroll-mode) { scroll-behavior: smooth; scroll-snap-type: y proxim
 .tile-detail.on { animation: slideUp 0.4s var(--ease); }
 .cases .tile { padding: 1rem 1.1rem; }
 .cases .tile .badge { margin-bottom: 0.5rem; }
+/* Фото примеров видно сразу на карточке — высота слайда не растёт */
+#q5-cases .tile .tpic { height: 4.1rem; margin-bottom: 0.4rem; }
+#q5-cases .headrow { margin-bottom: 0.9rem; }
+#casesDetail { min-height: 6rem; margin-top: 0.7rem; }
 @media (max-width: 820px), (max-height: 480px) {
   .tile-detail.has-pic { grid-template-columns: 1fr; }
   .tile-detail.has-pic > img { width: 100%; height: 9rem; margin-bottom: 0.6rem; }
