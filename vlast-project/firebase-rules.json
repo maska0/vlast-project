@@ -5,6 +5,7 @@
     "v": {
       "$s": {
         ".read": "$s.matches(/^[a-z0-9-]{4,24}$/)",
+        ".write": "$s.matches(/^[a-z0-9-]{4,24}$/) && !newData.exists()",
         "s": {
           "$d": {
             ".write": "$s.matches(/^[a-z0-9-]{4,24}$/) && $d.matches(/^[a-z0-9]{8,16}$/)",

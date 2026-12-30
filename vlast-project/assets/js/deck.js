@@ -803,6 +803,18 @@
     var sess = store.get("vote-session", null);
     if (!sess || sess.day !== today() || !okId.test(sess.id || "")) { sess = { day: today(), id: today() }; store.set("vote-session", sess); }
 
+    // Автоочистка базы: при каждом открытии сайта удаляются дни опроса старше
+    // позавчера (сегодня и вчера не трогаем). Сама база не растёт бесконечно.
+    if (online) {
+      var base = new Date();
+      for (var di = 2; di <= 30; di++) {
+        var pd = new Date(base.getFullYear(), base.getMonth(), base.getDate() - di);
+        var pm = pd.getMonth() + 1, pday = pd.getDate();
+        var oldId = "d" + pd.getFullYear() + (pm < 10 ? "0" : "") + pm + (pday < 10 ? "0" : "") + pday;
+        fetch(V.db.replace(/\/+$/, "") + "/v/" + oldId + ".json", { method: "DELETE" }).catch(function () {});
+      }
+    }
+
     function pollUrl() { return V.page + "?s=" + sess.id; }
     function drawQr() {
       var box = $("#vpQr");
